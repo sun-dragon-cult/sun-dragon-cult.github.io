@@ -93,6 +93,15 @@ still there.</p>
 whether a being is an initiate, are still for the GM to tell. The aura stands still when
 <strong>Photosensitive Mode</strong> is on.</p>
 <!-- -->
+<h3 class="anchor anchorTargetStickyNavbar_xPLm" id="catseye">Catseye<a href="https://sun-dragon-cult.github.io/pr-preview/pr-45/release-notes/rqg-v6.2.0#catseye" class="hash-link" aria-label="Direct link to Catseye" title="Direct link to Catseye" translate="no">​</a></h3>
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1394" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1394</label></a>
+<p>Catseye now lets its target see in the dark (RBM p.24). The token gets Foundry's Darkvision for the
+spell's 12 hours: dim light looks bright, and darkness shows in grey out to 500 meters, so a dark
+scene counts as starlit. Tokens standing in the dark are seen too. In complete darkness, with no
+light at all, the target sees nothing, and that is for the GM to rule, as Foundry can't tell
+starlight from a sealed cave.</p>
+<p>Catseye, Second Sight and Soul Sight all turn the token's vision on, so they work on a token whose
+<strong>Vision Enabled</strong> is off, like most creatures the GM moves.</p>
 <h3 class="anchor anchorTargetStickyNavbar_xPLm" id="spell-effects-on-the-token">Spell effects on the token<a href="https://sun-dragon-cult.github.io/pr-preview/pr-45/release-notes/rqg-v6.2.0#spell-effects-on-the-token" class="hash-link" aria-label="Direct link to Spell effects on the token" title="Direct link to Spell effects on the token" translate="no">​</a></h3>
 <p>A token's spell effects are shown at the top of the token HUD's status palette, above the condition
 markers, with their name, the item they're on and the time left. The GM can click one to open it,
