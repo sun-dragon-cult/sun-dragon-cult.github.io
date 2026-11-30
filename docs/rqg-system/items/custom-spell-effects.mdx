@@ -63,6 +63,12 @@ spell's effect, the distances `token.light.dim`, `token.light.bright`, `token.si
 `token.detectionModes.<mode>.range` are in meters, like the rules. Each token converts them to its
 scene's units, so the same spell reaches as far on a scene in feet or kilometers.
 
+A spell that lets the target see in the dark needs more than a longer `token.sight.range`: Foundry
+sets how far a token finds other tokens in the dark before effects apply, so the spell also sets
+`token.detectionModes.basicSight.enabled` to `true` and `token.detectionModes.basicSight.range`,
+both with the Override change type, and `token.sight.enabled` to `true` for a token whose vision is
+off. The wiki's Catseye does this.
+
 For a spell that sees POW, the system adds the detection mode `powAura`: set
 `token.detectionModes.powAura.enabled` to `true` and `token.detectionModes.powAura.range` to the
 range in meters, both with the Override change type. It shows beings with POW as an aura, in the
