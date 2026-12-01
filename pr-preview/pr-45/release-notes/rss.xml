@@ -103,6 +103,12 @@ light at all, the target sees nothing, and that is for the GM to rule, as Foundr
 starlight from a sealed cave.</p>
 <p>Catseye, Second Sight and Soul Sight all turn the token's vision on, so they work on a token whose
 <strong>Vision Enabled</strong> is off, like most creatures the GM moves.</p>
+<h3 class="anchor anchorTargetStickyNavbar_xPLm" id="dark-walk">Dark Walk<a href="https://sun-dragon-cult.github.io/pr-preview/pr-45/release-notes/rqg-v6.2.0#dark-walk" class="hash-link" aria-label="Direct link to Dark Walk" title="Direct link to Dark Walk" translate="no">​</a></h3>
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1398" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1398</label></a>
+<p>A Dark Walker now vanishes in the dark (RBM p.40). Tokens that see in the dark, Catseye included,
+and tokens with Earthsense don't find the target, while anyone can still see it standing in light.
+Second Sight still shows its POW aura. That it moves without a sound, and hides in shadow too, is
+for the GM: Foundry counts dim light as light.</p>
 <h3 class="anchor anchorTargetStickyNavbar_xPLm" id="spell-effects-on-the-token">Spell effects on the token<a href="https://sun-dragon-cult.github.io/pr-preview/pr-45/release-notes/rqg-v6.2.0#spell-effects-on-the-token" class="hash-link" aria-label="Direct link to Spell effects on the token" title="Direct link to Spell effects on the token" translate="no">​</a></h3>
 <p>A token's spell effects are shown at the top of the token HUD's status palette, above the condition
 markers, with their name, the item they're on and the time left. The GM can click one to open it,
