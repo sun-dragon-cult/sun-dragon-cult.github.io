@@ -115,7 +115,8 @@ sound is for the GM.</p>
 m for Light and 12 m for Lantern, then dim for another 14 m, where a Search roll has dropped 5% per
 meter to night's −70%. A Dark Walker in the dim part stays hidden.</p>
 <p>For a torch you place yourself, the same rule gives bright 12 m and dim 26 m when held at shoulder
-height, or bright 3 m and dim 17 m when it lies on the ground.</p>
+height, or bright 3 m and dim 17 m when it lies on the ground. See
+<a class="" href="https://sun-dragon-cult.github.io/pr-preview/pr-45/rqg-system/getting-started/scenes">Setting Up Scenes</a> for candles, lanterns and daylight.</p>
 <h3 class="anchor anchorTargetStickyNavbar_xPLm" id="mist-cloud">Mist Cloud<a href="https://sun-dragon-cult.github.io/pr-preview/pr-45/release-notes/rqg-v6.2.0#mist-cloud" class="hash-link" aria-label="Direct link to Mist Cloud" title="Direct link to Mist Cloud" translate="no">​</a></h3>
 <a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1395" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1395</label></a>
 <p>A token inside a Mist Cloud now sees only 1 meter (RBM p.65), in light and dark alike, and Catseye
