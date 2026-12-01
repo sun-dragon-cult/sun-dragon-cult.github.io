@@ -39,3 +39,30 @@ When a token in combat is dragged, its ruler is colored by how far it moves, fro
 - **Orange** beyond its full movement.
 - **Red** beyond its sprint, when the optional sprint rule is on: set **Sprint Range Multiplier** in
   the system's token ruler settings.
+
+## Light and darkness
+
+The rules know full daylight, light good enough to read by, the darkness of night and pitch black
+(Core p.152). Foundry has bright light, dim light and darkness. Spells use them like this:
+
+- **Bright light** is light you can read and Search by: a torch's radius, a Light spell, and full
+  daylight.
+- **Dim light** is the fade beyond it, where Search drops 5% per meter until it reaches the darkness
+  of night after about 14 meters. The rules call this shadow.
+- **Darkness** is everything else.
+
+The Light and Lantern spells follow this. For lights you place yourself, the same rule gives:
+
+| Light                  | Bright | Dim  |
+| ---------------------- | ------ | ---- |
+| Candle                 | 1 m    | 15 m |
+| Torch held at shoulder | 12 m   | 26 m |
+| Torch on the ground    | 3 m    | 17 m |
+| Lantern beam           | 18 m   | 32 m |
+
+A scene in daylight counts as full light when its darkness is 0, or when **Global Illumination** has
+**Bright** ticked. At any other darkness, global light without Bright is dim light. This matters for
+Dark Walk, whose target is hidden in darkness and shadow and seen only in bright light.
+
+Foundry can't tell a starlit night from a sealed cave. Whether a token in complete darkness sees
+anything, for example with Catseye, is for the GM.

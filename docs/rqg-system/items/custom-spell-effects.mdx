@@ -69,6 +69,15 @@ sets how far a token finds other tokens in the dark before effects apply, so the
 both with the Override change type, and `token.sight.enabled` to `true` for a token whose vision is
 off. The wiki's Catseye does this.
 
+A spell that gives light sets `token.light.bright` to the radius you can read by and
+`token.light.dim` about 14 meters further, where the fade reaches the darkness of night, like the
+wiki's Light and Lantern. See
+[Light and darkness](/rqg-system/getting-started/scenes#light-and-darkness).
+
+For a spell that hides its target in darkness and shadow, give the effect the status `darkWalk` (in
+the macro, `statuses: ["darkWalk"]`). Tokens that see in the dark and tokens with Earthsense then
+don't find the target, and light only shows it in bright light, like the wiki's Dark Walk.
+
 For a spell that sees POW, the system adds the detection mode `powAura`: set
 `token.detectionModes.powAura.enabled` to `true` and `token.detectionModes.powAura.range` to the
 range in meters, both with the Override change type. It shows beings with POW as an aura, in the
