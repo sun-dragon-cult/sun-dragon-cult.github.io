@@ -80,7 +80,7 @@ A spell behavior has these parts, all optional:
 | `runAsGm`         | Makes `apply` run on the active GM's client instead                             | –                                            |
 | `areaRadius`      | Called by the cast dialog with the level being cast                             | the radius around the caster, in m           |
 | `maxTargets`      | Called by the cast dialog and the cast with the level being cast                | how many tokens it can be cast at            |
-| `light`           | Not run: the light Apply places on the scene for a cast with no target, below   | `{ radiusMeters, angle, color }`             |
+| `light`           | Not run: the light Apply places on the scene for a cast with no target, below   | `{ brightMeters, dimMeters, angle, color }`  |
 | `onAreaEnter`     | When a token enters the spell's area, on the active GM's client                 | nothing                                      |
 | `onAreaExit`      | When a token leaves the spell's area, on the active GM's client                 | nothing                                      |
 | `onSpellAcross`   | When a spell is cast from outside the area at tokens inside it                  | nothing                                      |
@@ -261,16 +261,23 @@ refused. The wiki's Turn Undead returns `level`, one undead per point.
 A spell that lights a place, like Light (RBM p.117) or Lantern (RBM p.116), declares its `light`:
 
 ```js
-registry.register("i.spirit-magic.light", { light: { radiusMeters: 10 } }, source);
-registry.register("i.spirit-magic.lantern", { light: { radiusMeters: 12, angle: 180 } }, source);
+registry.register("i.spirit-magic.light", { light: { brightMeters: 10, dimMeters: 24 } }, source);
+registry.register(
+  "i.spirit-magic.lantern",
+  { light: { brightMeters: 12, dimMeters: 26, angle: 180 } },
+  source,
+);
 ```
 
-`radiusMeters` is how far the light reaches. `angle` is the cone in degrees, 360 for a full circle
-when it is left out, and `color` is a CSS color, white by default. A spell with a `light` and no
-`apply` of its own is handled by Apply: cast at a token, the caster included, its effect template
-goes on as usual, so the effect can light that token; cast with no target (the cast dialog's "No
-target"), it places the light on the scene. `cast.untargeted` is what tells the two apart. A
-behavior with its own `apply` can call `game.system.api.spellEffects.placeLight(scope)` itself.
+`brightMeters` is how far its bright light, light to read by, reaches from the center, and
+`dimMeters` how far its dim light (shadow) reaches, the same as `brightMeters` when it is left out
+(see [light and darkness](/rqg-system/getting-started/scenes#light-and-darkness)). `angle` is the
+cone in degrees, 360 for a full circle when it is left out, and `color` is a CSS color, white by
+default. A spell with a `light` and no `apply` of its own is handled by Apply: cast at a token, the
+caster included, its effect template goes on as usual, so the effect can light that token; cast with
+no target (the cast dialog's "No target"), it places the light on the scene. `cast.untargeted` is
+what tells the two apart. A behavior with its own `apply` can call
+`game.system.api.spellEffects.placeLight(scope)` itself.
 
 The caster clicks the place, which must be in sight of their token (RBM p.6) and, for a Ranged
 spell, within its range, with the reach of the light drawn around the pointer in its own color. A
@@ -341,9 +348,9 @@ higher priority can replace it.
   `rangeMeters` of the caster and, when asked, in their sight, as far as the scene goes when there
   is no range. It resolves to the point, or undefined when cancelled. With `rotatable` the mouse
   wheel turns what is placed, and the point has its `rotation` in degrees, 0 facing down.
-  `previewLight`, a `{ radiusMeters, angle, color }` like a [spell's light](#a-light-on-the-scene),
-  draws how far it reaches around the pointer. `moveTokenNear(token, point)` then moves a token to
-  the free grid space nearest it.
+  `previewLight`, a `{ brightMeters, dimMeters, angle, color }` like a
+  [spell's light](#a-light-on-the-scene), draws how far it reaches around the pointer, out to its
+  dim light. `moveTokenNear(token, point)` then moves a token to the free grid space nearest it.
 - `placeLight(scope)` lets the caster place the light the spell's behavior declares, as
   [described above](#a-light-on-the-scene).
 - `list` and `removeSpellEffects` find and remove the spell effects on an actor. The removal filter
