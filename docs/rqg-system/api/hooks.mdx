@@ -107,6 +107,11 @@ To forbid a parry or dodge, a `rqg.prepareDefence` listener sets `preparation.fo
 defence dialog shows the reason, and the defender picks another defence. Returning `false` from
 `rqg.preDefence` stops the defence instead, and the attack card keeps waiting for one.
 
+An attack's `rollOptions` can also make it a sure hit, like Sureshot: `sureHit` turns any failure
+but a roll of 96–00 into a success, `undefendable` lets the defender only ignore the attack, and
+`noExperienceCheck` gives no experience check for a success. `noExperienceCheck` works in the
+`rollOptions` of any ability roll.
+
 ## Examples
 
 ```js
