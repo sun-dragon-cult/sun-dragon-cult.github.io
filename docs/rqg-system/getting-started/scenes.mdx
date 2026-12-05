@@ -1,0 +1,68 @@
+---
+sidebar_position: 10
+slug: scenes
+title: Setting Up Scenes
+tags: []
+---
+
+RuneQuest measures everything in meters: a movement unit (MOV) is 3 meters, and spell ranges and
+areas are given in meters. The system sets new scenes to 1.5 meters per grid space. Keep the scene's
+grid units in meters, as the movement ruler and spell areas count in them.
+
+## Hexes, squares or gridless
+
+All three work:
+
+- **Hexes** are the common choice for RuneQuest maps. Distance is counted hex by hex.
+- **Squares** need one Foundry setting to match the rules, see below.
+- **Gridless** scenes measure straight lines in meters. Spell areas then show as plain circles
+  instead of lit-up spaces, and nothing snaps to a grid.
+
+## Diagonals on square grids
+
+Foundry's default, **Equidistant**, counts a diagonal step as one space, the same as a straight one.
+A human with MOV 8 (24 meters) could then move 16 squares diagonally, about 34 meters. Spell areas
+always measure true distance, so a 3 meter Harmony wouldn't reach the squares the ruler calls 3
+meters away diagonally.
+
+Set **Configure Settings → Core → Grid Diagonals** to **Exact**. A diagonal step then counts as
+about 2.1 meters, which matches the rules, and the movement ruler and spell areas agree. It's a
+world setting, so it covers every scene. The system doesn't change it for you, since that would
+change movement in worlds already in play.
+
+## The movement ruler
+
+When a token in combat is dragged, its ruler is colored by how far it moves, from its MOV:
+
+- **Green** up to half its movement, when it can still attack.
+- **Yellow** up to its full movement.
+- **Orange** beyond its full movement.
+- **Red** beyond its sprint, when the optional sprint rule is on: set **Sprint Range Multiplier** in
+  the system's token ruler settings.
+
+## Light and darkness
+
+The rules know full daylight, light good enough to read by, the darkness of night and pitch black
+(Core p.152). Foundry has bright light, dim light and darkness. Spells use them like this:
+
+- **Bright light** is light you can read and Search by: a torch's radius, a Light spell, and full
+  daylight.
+- **Dim light** is the fade beyond it, where Search drops 5% per meter until it reaches the darkness
+  of night after about 14 meters. The rules call this shadow.
+- **Darkness** is everything else.
+
+The Light and Lantern spells follow this. For lights you place yourself, the same rule gives:
+
+| Light                  | Bright | Dim  |
+| ---------------------- | ------ | ---- |
+| Candle                 | 1 m    | 15 m |
+| Torch held at shoulder | 12 m   | 26 m |
+| Torch on the ground    | 3 m    | 17 m |
+| Lantern beam           | 18 m   | 32 m |
+
+A scene in daylight counts as full light when its darkness is 0, or when **Global Illumination** has
+**Bright** ticked. At any other darkness, global light without Bright is dim light. This matters for
+Dark Walk, whose target is hidden in darkness and shadow and seen only in bright light.
+
+Foundry can't tell a starlit night from a sealed cave. Whether a token in complete darkness sees
+anything, for example with Catseye, is for the GM.
