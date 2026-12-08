@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunksun_dragon_cult||=[]).push([[8184],{32611(e){e.exports=JSON.parse('{"tags":[{"label":"module","permalink":"/pr-preview/pr-52/tags/module","count":2}]}')}}]);
