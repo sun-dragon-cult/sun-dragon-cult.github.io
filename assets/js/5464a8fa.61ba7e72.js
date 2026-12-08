@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunksun_dragon_cult)?globalThis.webpackChunksun_dragon_cult:globalThis.webpackChunksun_dragon_cult=[]).push([[9466],{8022(a){a.exports=JSON.parse('{"metadata":{"permalink":"/release-notes","page":1,"postsPerPage":10,"totalPages":5,"totalCount":43,"nextPage":"/release-notes/page/2","blogDescription":"Blog","blogTitle":"Blog"}}')}}]);
