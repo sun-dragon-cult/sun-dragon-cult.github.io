@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunksun_dragon_cult||=[]).push([[1266],{7687(e){e.exports=JSON.parse('{"metadata":{"permalink":"/pr-preview/pr-54/release-notes","page":1,"postsPerPage":10,"totalPages":5,"totalCount":43,"nextPage":"/pr-preview/pr-54/release-notes/page/2","blogDescription":"Blog","blogTitle":"Blog"}}')}}]);
