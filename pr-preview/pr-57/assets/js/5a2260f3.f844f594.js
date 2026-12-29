@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunksun_dragon_cult)?globalThis.webpackChunksun_dragon_cult:globalThis.webpackChunksun_dragon_cult=[]).push([[8082],{6936(a){a.exports=JSON.parse('{"tags":[{"label":"module","permalink":"/pr-preview/pr-57/tags/module","count":2}]}')}}]);
