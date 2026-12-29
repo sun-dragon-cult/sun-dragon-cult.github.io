@@ -69,6 +69,8 @@ const config: Config = {
         language: ["en"],
         docsRouteBasePath: "/",
         blogRouteBasePath: "release-notes",
+        // PR previews are noindex, which would leave their search empty
+        forceIgnoreNoIndex: true,
       },
     ],
   ],
