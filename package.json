@@ -2,6 +2,7 @@
   "name": "sun-dragon-cult",
   "version": "0.0.0",
   "private": true,
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
@@ -30,10 +31,10 @@
     "@docusaurus/module-type-aliases": "^3.10.2",
     "@docusaurus/tsconfig": "^3.10.2",
     "@docusaurus/types": "^3.10.2",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "eslint-config-prettier": "^10.1.9",
-    "prettier": "^3.10.2",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.3",
     "typescript": "^6.0.3"
   },
   "browserslist": {
@@ -49,6 +50,6 @@
     ]
   },
   "engines": {
-    "node": ">=18.0"
+    "node": ">=24.0"
   }
 }
