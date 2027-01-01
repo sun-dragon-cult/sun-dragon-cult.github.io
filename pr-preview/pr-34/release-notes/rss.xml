@@ -235,7 +235,8 @@ maximum, for example from Absorption, are kept.<!-- -->
 </li>
 <li class=""><strong>Allied and bound spirits</strong> now need <strong>Link Actor Data</strong> turned on in the prototype tokens of
 both the spirit and the character using it. Before, every unlinked copy of a priest drew magic
-points from the same spirit. Without it, the spirit is greyed out on the Combat tab.<!-- -->
+points from the same spirit. Without it, the spirit is greyed out on the Combat tab. See
+<a class="" href="https://sun-dragon-cult.github.io/pr-preview/pr-34/rqg-system/playing/magic-points-and-spirits">Magic Points and Spirits</a>.<!-- -->
 <a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1065" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1065</label></a>
 </li>
 <li class=""><strong>Read-only sheets:</strong> a sheet you can look at but don't own can no longer be edited.<!-- -->
