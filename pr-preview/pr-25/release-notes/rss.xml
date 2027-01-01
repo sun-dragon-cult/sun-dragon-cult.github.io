@@ -136,16 +136,12 @@ make an area on the scene.<!-- -->
 <ul>
 <li class=""><strong>Shake Earth</strong> is a circle as large as the magic points spent squared, in square meters: 1 m²
 for 1 point, 4 m² for 2. Everyone inside gets –5% per Rune point to Agility and Manipulation
-skills and DEX rolls.<!-- -->
-<ul>
-<li class=""><strong>Warding</strong> is placed by clicking its four wands. It protects the caster's side inside with
-its Countermagic against spells cast from outside. A hostile intruder takes 1D3 damage per
-point of the ward, ignoring armor, rolled in chat for its owner. The alarm is heard by
-everyone with a token within 500 meters, unless a wall that blocks sound is in the way, and
-doesn't say who crossed; the GM is told who. A caster who has left their ward only hears it
-when in range.</li>
-</ul>
-</li>
+skills and DEX rolls.</li>
+<li class=""><strong>Warding</strong> is placed by clicking its four wands. It protects the caster's side inside with its
+Countermagic against spells cast from outside. A hostile intruder takes 1D3 damage per point of
+the ward, ignoring armor, rolled in chat for its owner. The alarm is heard by everyone with a
+token within 500 meters, unless a wall that blocks sound is in the way, and doesn't say who
+crossed; the GM is told who. A caster who has left their ward only hears it when in range.</li>
 <li class=""><strong>Create Market</strong> protects everyone inside for eight weeks. The GM gets a message about who
 enters, and clicks those with hostile intent to strike them like Warding does. Extra Rune Points
 go to a stronger ward or a larger market.</li>
