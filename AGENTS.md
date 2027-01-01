@@ -68,6 +68,10 @@ rather than leading with them.
   production builds, including PR previews, leave drafts out, and both flags only work on whole
   pages, not on changes to an existing page. For a release, put the release notes and the changed
   pages on the same branch (e.g. `docs/rqg-6.2.0-release-notes`).
+- **Spell list (wiki module):** `docs/wiki/wiki-module/_spell-list.mdx` is made from the texts the
+  wiki module shows in the game by `pnpm sync:wiki-spells <path to the wiki module repo>`. The repo
+  is private, so check out the release being documented there first. Change a text in the module,
+  not in the list.
 - Reference upstream GitHub issues/PRs with `<GithubIssue issue="NNN" repo="fvtt-system-rqg" />`
   rather than raw links — it renders a consistent badge with the GitHub mark icon.
 - Use Docusaurus admonitions (`:::warning`, `:::caution`, `:::info` ... `:::`) for callouts —

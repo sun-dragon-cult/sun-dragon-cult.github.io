@@ -1,0 +1,87 @@
+---
+slug: wiki-v2.1.0
+title: Wiki 2.1.0
+tags:
+  - wiki
+  - foundry-release
+  - wiki-2
+  - wiki-2-1
+---
+
+![Required RQG System Version](https://img.shields.io/badge/Required%20RQG%20System%20Version-v6.0.0%2B-blue)
+![Supported Foundry Versions](https://img.shields.io/endpoint?url=https://foundryshields.com/version?url=https://github.com/sun-dragon-cult/fvtt-module-wiki-rqg/releases/download/v2.1.0/en-module.json)
+![Download Count](https://img.shields.io/github/downloads/sun-dragon-cult/fvtt-module-wiki-rqg/v2.1.0/wiki-en-rqg.zip)
+
+This release adds the content for features of RQG system 6.2.0: spell effects, spells and skills
+that do their work when Apply is clicked on their chat card, and starting a new actor from a
+template. It also gives every spell its own icon, and corrects spells that differed from the _Red
+Book of Magic_.
+
+The module still works with system 6.0 and 6.1. There the new content is simply not used yet.
+
+:::info Spells already on your actors
+
+With system 6.2.0, the spells already in your world get their effect link and icon from this module
+the next time the GM opens the world. You can update the module and the system in any order. Only
+empty fields are filled in, so your own changes are kept.
+
+:::
+
+## Spell Effects
+
+Two new compendiums, **Spirit Magic Effects** and **Rune Magic Effects**, hold an effect for every
+spirit and Rune spell that lasts for a while. With system 6.2.0, a cast spell puts its effect on the
+target, and it shows on the token until it runs out. Strength raises STR, Bladesharp improves the
+weapon, Protection adds armor and Light lights up the scene. Others only mark that the spell is
+active.
+
+Spells like Heal, Dispel Magic, Disruption, Summon Air Elemental, Countermagic and Warding also have
+rules of their own, which run when the spell is cast or while it lasts.
+
+**Every spell says what is automated and what is left to the GM**, and the new
+[Spells](/wiki/wiki-module/spells) page lists them all.
+
+## First Aid
+
+With system 6.2.0, First Aid heals: click Apply on the roll's chat card and choose which wound to
+treat.
+
+## Corrected Spells and Weapons
+
+These now follow the _Red Book of Magic_ and Chaosium's answers about it:
+
+- **Fear** costs 1 Rune Point, **Inviolable** is stackable, and **Leap** and **Second Sight** can be
+  cast on others. Worlds upgraded to system 6.2.0 get Fear and Inviolable corrected on their actors
+  too. For Leap and Second Sight, drag the spell from the compendium again.
+- **Bladesharp** and **Bludgeon** don't work on natural weapons. **Sword Trance** and **True Sword**
+  also work with daggers.
+- More spells are marked as incompatible: Berserker with Protection, Shimmer and Spirit Screen, and
+  Shield with Shimmer and Spirit Screen.
+- **Throwing axes** are thrown instead of thrust, a **sting** impales, a **sickle** can also thrust,
+  and the harpy's dung has its own rqid.
+
+## Bestiary
+
+Harpies have the Chaos rune at 60%, so Berserker's bonus against Chaos works on them.
+
+## Spell Icons
+
+Every spell and spell effect now has its own icon, and related spells share a look. An effect with
+an orange background is automated, at least partly, and a brown one only marks the spell while it
+lasts. The icons come from [game-icons.net](https://game-icons.net) (CC BY 3.0), Font Awesome Free
+and the RQG system's own Rune icons.
+
+## Actor Templates
+
+The adventurer and bestiary actors are marked as templates, so system 6.2.0's **Create Actor**
+dialog lists them under **Choose template...**. Filter them by class, role and species, for example
+the human adventurer templates by class Human.
+
+## For Content Creators
+
+- Every Rune and spirit spell has its target kind, what resists it, its effect and the spells it is
+  incompatible with set, in the system's `targetKind`, `resistedBy`, `effectRqidLink` and
+  `incompatibleSpellRqidLinks` fields.
+- The rules of the spells and of First Aid are behaviors: scripts in this module, registered with
+  the system by the rqid of the spell or skill. A module of your own can replace them by registering
+  behaviors for the same rqids with a higher priority.
