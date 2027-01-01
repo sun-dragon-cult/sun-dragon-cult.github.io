@@ -31,6 +31,43 @@
   --ifm-link-color: var(--ifm-color-primary);
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
+
+/* Release notes: the same layout as the docs pages, with the left menu at the edge and the text and
+   table of contents centered in the rest. Docusaurus puts all three in one narrow container. */
+@media (min-width: 997px) {
+  .blog-wrapper .main-wrapper > .container {
+    --rqg-menu-width: 300px;
+    --rqg-content-width: min(100% - var(--rqg-menu-width), var(--ifm-container-width));
+    max-width: none;
+    margin-top: 0 !important;
+  }
+  .blog-wrapper .main-wrapper > .container > .row > aside.col--3 {
+    flex: 0 0 var(--rqg-menu-width);
+    max-width: var(--rqg-menu-width);
+    border-right: 1px solid var(--ifm-toc-border-color);
+  }
+  .blog-wrapper .main-wrapper > .container > .row > main.col--7 {
+    flex: 0 0 calc(var(--rqg-content-width) * 0.75);
+    max-width: calc(var(--rqg-content-width) * 0.75);
+    margin-inline: auto;
+    padding-top: var(--ifm-spacing-vertical);
+  }
+  .blog-wrapper .main-wrapper > .container > .row > main.col--7:not(:last-child) {
+    margin-right: 0;
+  }
+  .blog-wrapper .main-wrapper > .container > .row > .col--2 {
+    flex: 0 0 calc(var(--rqg-content-width) * 0.25);
+    max-width: calc(var(--rqg-content-width) * 0.25);
+    margin-right: auto;
+  }
+}
+
+@media (min-width: 1440px) {
+  .blog-wrapper .main-wrapper > .container {
+    --rqg-content-width: min(100% - var(--rqg-menu-width), var(--ifm-container-width-xl));
+  }
+}
+
 /*!* You can override the default Infima variables here. *!*/
 /*:root {*/
 /*  --ifm-color-primary: #2e8555;*/
