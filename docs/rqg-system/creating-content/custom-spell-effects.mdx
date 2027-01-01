@@ -1,0 +1,182 @@
+---
+sidebar_position: 60
+slug: custom-spell-effects
+title: Making Your Own Spell Effects
+tags: []
+---
+
+The wiki module gives the spells it ships with real effects: Apply puts a Bladesharp on a weapon,
+Dispel Magic removes spells, Summon Earth Elemental places a token. A spell that isn't in the wiki
+module, for example one from the Red Book of Magic or one you made up, keeps working like it always
+did. It is cast, the points are spent and the GM rules on the result by hand.
+
+This page shows how to give such a spell an effect of its own. Which way to go depends on what the
+spell should do:
+
+| The spell should…                                                         | Use                                                |
+| ------------------------------------------------------------------------- | -------------------------------------------------- |
+| Add a bonus, change a value, or just show that it's active until it ends  | [An effect template](#an-effect-template), no code |
+| Remove other spells, summon, stop other spells, or anything that is logic | [A behavior in a module](#a-behavior-in-a-module)  |
+| Work like a wiki spell but with your own change                           | [A copy of the wiki spell](#changing-a-wiki-spell) |
+
+## An effect template
+
+An effect template is an Active Effect that lives in a compendium. The spell links to it, and Apply
+puts a copy on the target. You do this once per spell. It needs three things: a compendium for
+effects, the effect itself, and the link from the spell.
+
+### 1. Make a compendium for your effects
+
+In the Compendium Packs tab, click **Create Compendium**, choose the document type **Active
+Effect**, and give it a name. A world compendium is fine, you don't need a module. Effects can only
+be found by their rqid in a compendium, which is why they can't just be dropped in the world.
+
+### 2. Make the effect
+
+The effect needs two things that a normal Active Effect doesn't have: an rqid, like
+`ae..thunderfist`, so that spells can link to it, and a `spellTarget` that says what it goes on. You
+can set the rqid with the rqid button on the effect's sheet, but `spellTarget` has no field there
+yet, so the easiest way is to make the effect with a macro. Create a **Script** macro, adapt it and
+run it as the GM:
+
+```js
+const pack = game.packs.get("world.my-spell-effects"); // the compendium from step 1
+await ActiveEffect.create(
+  {
+    name: "Thunderfist",
+    img: "icons/svg/lightning.svg",
+    type: "base",
+    system: {
+      // +5% to attack per level of the spell, on the weapon the spell is cast on
+      changes: [{ key: "@.:system.effect.add.melee.attack", type: "add", value: "@level * 5" }],
+      // Goes on one of the target's equipped weapons, and asks which one if there are several
+      spellTarget: {
+        documentType: "weapon",
+        where: [{ path: "equippedStatus", op: "eq", value: "equipped" }],
+      },
+    },
+    flags: { rqg: { documentRqidFlags: { id: "ae..thunderfist", lang: "en", priority: 0 } } },
+  },
+  { pack: pack.collection },
+);
+```
+
+For a spell that goes on the target itself rather than on a weapon, use
+`spellTarget: { documentType: "", where: [] }`, and keys without `@.:`, like
+`system.characteristics.strength.value`.
+
+:::caution
+
+Don't leave out `spellTarget`. Without it, Apply only says that the spell has no spell effect to
+apply.
+
+:::
+
+The changes are the same as on any Active Effect. `@level` is the level the spell was cast at. See
+[Rqid: Active Effects](/rqg-system/api/rqid#7-active-effects) for the keys that change an actor or
+an item. An effect without any changes works as a reminder that the spell is active.
+
+Core's `token.` keys work too, like `token.light.dim` for a spell that makes its target glow. In a
+spell's effect, the distances `token.light.dim`, `token.light.bright`, `token.sight.range` and
+`token.detectionModes.<mode>.range` are in meters, like the rules. Each token converts them to its
+scene's units, so the same spell reaches as far on a scene in feet or kilometers.
+
+A spell that lets the target see in the dark needs more than a longer `token.sight.range`: Foundry
+sets how far a token finds other tokens in the dark before effects apply, so the spell also sets
+`token.detectionModes.basicSight.enabled` to `true` and `token.detectionModes.basicSight.range`,
+both with the Override change type, and `token.sight.enabled` to `true` for a token whose vision is
+off. The wiki's Catseye does this.
+
+A spell that gives light sets `token.light.bright` to the radius you can read by and
+`token.light.dim` about 14 meters further, where the fade reaches the darkness of night, like the
+wiki's Light and Lantern. See
+[Light and darkness](/rqg-system/running-a-game/scenes#light-and-darkness).
+
+For a spell that hides its target in darkness and shadow, give the effect the status `darkWalk` (in
+the macro, `statuses: ["darkWalk"]`). Tokens that see in the dark and tokens with Earthsense then
+don't find the target, and light only shows it in bright light, like the wiki's Dark Walk.
+
+For a spell that sees POW, the system adds the detection mode `powAura`: set
+`token.detectionModes.powAura.enabled` to `true` and `token.detectionModes.powAura.range` to the
+range in meters, both with the Override change type. It shows beings with POW as an aura, in the
+dark but not through walls, like the wiki's Second Sight and Soul Sight.
+
+Use the effect's description to say what it does and what is left to the GM, for example "+1 armor
+is automated. Not automated: the target glows". Players and GM see it when they hover over the
+effect in the token HUD or the combat tracker, and when they click the spell's name in the cast
+dialog or on the cast card. Without a description they only see "Has automated effects" or "Only
+marks the spell while it lasts".
+
+Two checkboxes on the effect's sheet tell Dispel Magic and Dismiss Magic how to treat it:
+**Defensive Spell** makes them suggest it first, and **Can't Be Dispelled** keeps it off their list.
+
+You can also edit the effect afterwards from the compendium like any other effect. Unlock the
+compendium first.
+
+### 3. Link the spell to it
+
+Open the spell, and drag the effect from the compendium onto the **Spell Effect** field. If it
+doesn't link, the effect has no rqid. Set one with the rqid button on the effect's sheet. Do this
+for the spell where it is used: the spell on the actor, and the world or compendium spell that new
+copies come from.
+
+That is all. Cast the spell, let the target's owner click Apply, and the effect shows up on the
+token.
+
+### Optional: which weapons, and what it can't share a target with
+
+These settings have no fields on the sheet yet, so set them in the same macro, under `system:`:
+
+```js
+system: {
+  changes: [/* … */],
+  // Only equipped weapons that aren't bows, arrows or other missile weapons
+  spellTarget: {
+    documentType: "weapon",
+    where: [
+      { path: "equippedStatus", op: "eq", value: "equipped" },
+      { path: "isProjectileWeapon", op: "eq", value: "false" },
+    ],
+  },
+  // Can't be on the same weapon as Fireblade
+  incompatibleSpellRqidLinks: [{ rqid: "i.spirit-magic.fireblade" }],
+},
+```
+
+Every condition under `where` must hold. `path` is a field of the weapon's `system`, and can be
+several fields with commas between them, when it's enough that one of them matches. `op` is `eq`,
+`ne`, `gt`, `gte`, `lt`, `lte`, `in` (the value is one in a list with commas), `includes` (the field
+contains one of the texts in the list) or `nonEmpty`.
+
+`incompatibleSpellRqidLinks` lists spells that can't be on the same target, and
+`cancelsSpellRqidLinks` lists opposing spells, like Demoralize and Courage, that cancel each other
+so that neither remains. `supersedesSpellRqidLinks` lists spells this one takes precedence over,
+like Berserker over Fanaticism: casting it removes them, and they have no effect while it's active.
+`counteractsSpellRqidLinks` does the same, but only to spells that are weaker, like Harmony against
+Fanaticism. Strength counts Rune points double and includes boost magic points, and an equal spell
+isn't weaker. The Bladesharp, Demoralize and Harmony effects in the wiki module are good examples to
+copy from.
+
+## A behavior in a module
+
+An effect template can only add an effect to something. A spell that has to _do_ something, like
+removing other spells, placing a token or healing, needs a small script in a module of your own. The
+script registers a **behavior** for the spell's rqid, which runs when Apply is clicked. See
+[Behaviors](/rqg-system/api/behaviors) in the API section.
+
+## Changing a wiki spell
+
+To change what a spell of the wiki module does, but not how it's cast, make your own version of the
+spell with the same rqid. A spell is matched to its effect and behavior by rqid, so your copy keeps
+what the wiki module registered for it. Change the **Spell Effect** link on your copy to point at
+your own effect template to replace only the effect. Give yours a higher priority in its rqid editor
+to make it the [best version](/rqg-system/api/rqid#search-priorities).
+
+## Good to know
+
+- Spells the wiki module doesn't have keep working as before, so there is nothing you must do when
+  upgrading.
+- A world in another language still gets the wiki spells' effects and behaviors, since they are
+  found by rqid, not by name.
+- The effect and the spell don't have to come from the same module. Link a spell in one module to an
+  effect in another by its rqid.

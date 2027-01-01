@@ -1,0 +1,35 @@
+---
+sidebar_position: 50
+slug: upgrading
+title: Upgrading a World
+tags: []
+---
+
+:::caution
+
+Make a backup of the world before you update the system. The upgrade changes the world, and the
+backup is the only way back.
+
+:::
+
+When a GM opens a world that was last used with an older version of the system, these steps run in
+order:
+
+1. **Repair invalid data** – the Data Model Repair dialog lists actors and items that Foundry can't
+   load because some value is no longer valid, and lets you fix them. Foundry is reloaded afterwards
+   if anything was changed.
+2. **Add missing RQG ids** – the RQID batch editor asks for rqids on skills, rune magic, spirit
+   magic, runes and cults that don't have one. The system needs them, for example to connect weapons
+   to their skills. See [RQG System ID (rqid)](/rqg-system/api/rqid).
+3. **Migrate the world** – after you confirm, actors, items, active effects and unlinked tokens in
+   the world are updated, as well as those in compendiums from modules and the world. The system's
+   own compendiums are skipped since they already ship updated. A report journal entry lists what
+   was changed, and any warnings or errors.
+
+If the migration finishes without errors the world is marked as migrated, so it doesn't run again.
+
+When a module with spells is installed or updated, the next GM to open the world also gets new
+fields, like the link to a spell's effect, filled in on the spells in the world and on its actors.
+It only fills in what is empty, and a notification says how many spells were updated.
+
+The steps can also be run by hand, see [Maintenance](/rqg-system/api/maintenance).

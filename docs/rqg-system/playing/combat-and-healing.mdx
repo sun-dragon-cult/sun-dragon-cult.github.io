@@ -1,0 +1,168 @@
+---
+sidebar_position: 10
+slug: combat-and-healing
+title: Combat and Healing
+tags: []
+---
+
+This page follows a fight in the order it is played: strike ranks, attack, defense, damage, and then
+getting patched up afterwards. Page references are to _RuneQuest: Roleplaying in Glorantha_ (Core).
+
+## Strike ranks
+
+The combat tracker is sorted by strike rank, lowest first. On the same strike rank the highest DEX
+goes first.
+
+Once a character is in the combat, set its strike ranks in one of these ways:
+
+- Click a weapon's **SR** on the sheet's Combat tab. The number already includes the character's SIZ
+  and DEX strike ranks.
+- Click numbers in the **SR row** above the weapons. Select several to act more than once in the
+  round: the character gets one line in the tracker per strike rank. The info icon lists the common
+  modifiers, like +5 for drawing another weapon, which you add yourself.
+- Type a number from 1 to 12 in the tracker.
+
+When everyone has said what they do and the order has changed, the GM can click **Activate First
+Turn** in the tracker to start with whoever is now first. Resetting the strike ranks also removes
+the extra lines.
+
+## 1. Attack
+
+Target the opponent's token, then click the weapon's name on the Combat tab. Clicking its percentage
+only rolls the skill, and clicking its damage only rolls the damage. A weapon on the hotbar also
+opens the attack dialog.
+
+The weapon must be equipped, unless it is a natural weapon. The dialog starts with the weapon's last
+used **usage** (one-handed, offhand, two-handed or missile). Most of the other fields are only
+needed now and then:
+
+| Field                    | What it does                                                                                  |
+| ------------------------ | --------------------------------------------------------------------------------------------- |
+| **Damage Bonus From**    | Use the damage bonus of a mount instead, for a charge. Lists the non-humanoid tokens you own. |
+| **Extra Damage**         | A number or formula added to the damage. Spells like Bladesharp are already counted.          |
+| **Hit Location Formula** | 1d20, or 1d10 from below and 1d10+10 from above.                                              |
+| **Aimed Blow**           | Pick one of the target's hit locations. Halves the chance.                                    |
+| **Augment**              | The result of an augment you have already rolled, from +50% to −50%.                          |
+| **Prone Attacker**       | Halves the chance and hits from below. No damage bonus, except with a natural weapon.         |
+| **Prone Target**         | +40%                                                                                          |
+| **Unaware Target**       | +40%                                                                                          |
+| **Darkness**             | −75%                                                                                          |
+| **Halved**               | For anything else that halves the chance.                                                     |
+| **Other modifier**       | Any other percentage. The text you write next to it is shown in the chat.                     |
+
+Missile weapons also show their ammunition, and use up one each time unless you clear **Reduce Ammo
+Quantity**.
+
+Hover over the chance at the bottom to see how it is made up. Then click what you want to do with
+the weapon, like **Slash** or **Impale**. The attack is now in the chat, but nothing is rolled until
+the defender has chosen a defense.
+
+:::info Without a target
+
+You can attack without a target. Anyone can then click Defend and pick who is defending, but you
+can't aim the blow.
+
+:::
+
+## 2. Defend
+
+The target's owner clicks **Defend** on the chat card and chooses to **parry**, **dodge** or
+**ignore** the attack. An attack that can't be parried or dodged can only be ignored.
+
+- **Subsequent Defence:** choose whether this is the second, third or later defense this round, for
+  −20% each time (Core p.200). The system doesn't count them for you.
+- **Master Opponent Penalty** is filled in by itself. When one side has a chance over 100%, the
+  other side's chance is lowered by the excess (Core p.202). When both do, both are lowered by the
+  larger excess.
+
+Attack and defense are now rolled together, and the card says what the result means according to the
+Attack & Parry or Dodge table. Skills that earned an experience check get it.
+
+## 3. Damage
+
+Click **Roll Damage & Hit Location** on the card. Special and critical damage are already worked
+out. The card then has one or both of these buttons:
+
+- **Apply Damage to Actor** wounds the hit location, after subtracting its armor if the result
+  allows armor.
+- **Apply Damage to Weapon** lowers the hit points of the weapon that was damaged.
+
+If someone fumbled, the card also has a button that draws from the fumble table.
+
+### What a wound does
+
+The damage is taken from both the hit location and the total hit points, and the system keeps track
+of what follows (Core p.147–148). The token shows when the character is in shock, unconscious or
+dead.
+
+| Damage to the location | Arm or leg                               | Head                  | Chest                 | Abdomen               |
+| ---------------------- | ---------------------------------------- | --------------------- | --------------------- | --------------------- |
+| All its hit points     | Useless                                  | Unconscious           | Shock                 | Both legs useless     |
+| Twice its hit points   | Useless and in shock, from a single blow | Unconscious, bleeding | Unconscious, bleeding | Unconscious, bleeding |
+| Three times            | Severed, from a single blow              | Dead                  | Dead                  | Dead                  |
+
+A single blow to an arm or leg never counts for more than twice the limb's hit points. A character
+with 1 or 2 total hit points left is unconscious, and with 0 or fewer is dead.
+
+### Wounds from something else
+
+For a fall, a trap or a GM ruling, click the **burst** icon on the hit location on the Combat tab.
+Enter the damage, choose which armor protects, and whether the total hit points go down too. The
+dialog shows the result before you apply it.
+
+## 4. Healing
+
+### First Aid and healing spells
+
+These work the same way: target the wounded token, or no one to treat yourself, roll, and click
+**Apply** on the chat card. They need the [Wiki Module](/wiki/wiki-module).
+
+- **First Aid** asks which wound to treat and then rolls the healing: 1D3, 2D3 on a special success
+  or 1D3+3 on a critical. A fumble does 1D3 damage to the location instead.
+- **Heal** puts all its points on one hit location.
+- **Heal Wound** heals as many hit points as the magic points spent with it, spread over the wounds
+  as you like.
+- **Heal Body** heals everything.
+
+With 6 points, Heal and Heal Wound can also reattach a severed limb, and Heal Body always can. Tick
+**Reattach** if all the parts are at hand. See [Casting Spells](/rqg-system/playing/casting-spells)
+for how casting works, and [Spells](/wiki/wiki-module/spells) for what other spells do.
+
+### Healing by hand
+
+Click a hit location's wounds on the Combat tab. The dialog lists all the character's wounds. Heal
+one of them by the points you choose, or switch to **Remove All Damage** to clear everything.
+
+### Natural healing
+
+When a week of game time has passed, every wounded hit location heals as many points as the
+character's healing rate, which is shown next to the total hit points (Core p.148–149). Several
+wounds in the same location share the points. This happens when the GM moves the game clock, by hand
+or with a calendar module.
+
+The week starts over when the character's hit points change, for example from a new wound or First
+Aid. A severed limb doesn't grow back.
+
+The system doesn't check that the character rests. The GM can pause the recovery for one character
+in the sheet's edit mode, or turn it off for everyone with the **Automatic Natural Healing**
+setting.
+
+## What is left to you
+
+- Counting subsequent defenses, and adding strike rank modifiers.
+- Moving excess damage to the **adjacent hit location**, when the card says so after a parry. Apply
+  Damage to Actor always uses the location that was rolled.
+- Damage to a **natural weapon** that was parried or parried with. A notification says how much; add
+  it to the right location with the burst icon.
+- The roll to stay in the fight when a special or critical slash takes out a location. The chat says
+  what to roll.
+- Losing hit points from **bleeding** each round, and the time limits for saving someone.
+- Stopping bleeding with First Aid, and treating each injury only once.
+- Applying the result of a fumble.
+
+## Settings for the GM
+
+- **Fumble Roll Table:** the name of the table to draw from, "Fumble" by default. Import it into the
+  world from the wiki module's Combat Fumble compendium, otherwise the fumble button can't find it.
+- **Allow Combat without Token:** also lists characters without a token on the scene as attackers
+  and defenders. Turn it off to keep the lists short.

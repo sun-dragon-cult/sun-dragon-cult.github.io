@@ -1,0 +1,38 @@
+---
+sidebar_position: 60
+slug: modules
+title: 3rd Party Modules
+tags: [module]
+---
+
+# RQG compatibility with modules
+
+RQG does not require any modules (except for the RQG wiki module), but it is a goal that it should
+work with as many as possible. Here is a list of modules and their current state in regards to this
+RQG system. A checked checkbox means that it should work in the latest released version of RQG.
+
+## With integration
+
+- [x] Calendar modules (e.g. [Calendaria](https://foundryvtt.com/packages/calendaria),
+      [GG Calendar](https://foundryvtt.com/packages/gg-calendar), or
+      [Seasons & Stars](https://foundryvtt.com/packages/seasons-and-stars)) that advance Foundry's
+      world clock - Magic Points recover and wounds heal naturally as that clock moves forward. A
+      proper Gloranthan calendar (Theyalan seasons, weeks, and holy days) is not implemented yet,
+      see [issue #900](https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/900).
+- [x] [Dice So Nice](https://foundryvtt.com/packages/dice-so-nice) The system is DsN aware and
+      handles when rolls are made for things like the attack chats.
+
+## Should have integration
+
+- [ ] [Token Action HUD](https://foundryvtt.com/packages/token-action-hud-core) has a separate
+      integration module,
+      [Token Action HUD RuneQuest Glorantha](https://github.com/sun-dragon-cult/fvtt-module-token-action-hud-rqg),
+      which isn't released yet.
+- [ ] [Item Piles](https://foundryvtt.com/packages/item-piles) This needs a little more
+      investigation to make it understand what items are unique. An incomplete setting can be found
+      at [Item-Pile-settings](/rqg-system/running-a-game/item-piles).
+
+## Should just work
+
+- [x] [Carousel Combat Tracker](https://foundryvtt.com/packages/combat-tracker-dock)
+- [x] [Dice Tray](https://foundryvtt.com/packages/dice-calculator)

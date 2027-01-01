@@ -39,6 +39,13 @@ fail).
   - `release-notes/**` — served by the `blog` preset plugin, repurposed as changelog/release notes
     (`routeBasePath: "release-notes"`, `blogSidebarTitle: "Release Notes"`,
     `blogSidebarCount: "ALL"`).
+- **Menu structure of `docs/rqg-system/`** follows what the reader wants to do, not how the system
+  is built: `getting-started`, `playing` (players and GMs at the table), `running-a-game` (GMs),
+  `creating-content` (making items and spells) and `api` (macros and modules). Don't add pages that
+  only say "not yet written".
+- **Docs describe the latest version, release notes are history.** The notes must make sense without
+  the docs pages they link to, since those pages change. `src/theme/BlogPostItem/Header/Info` adds a
+  line about that to every release notes page.
 - `onBrokenLinks: "throw"` in `docusaurus.config.ts` means `pnpm build` fails on any broken internal
   link — this is the main thing that catches mistakes when editing/moving docs.
 - Custom MDX components live in `src/components/MdxHelpers/index.tsx` and are registered globally
@@ -68,6 +75,18 @@ rather than leading with them.
   production builds, including PR previews, leave drafts out, and both flags only work on whole
   pages, not on changes to an existing page. For a release, put the release notes and the changed
   pages on the same branch (e.g. `docs/rqg-6.2.0-release-notes`).
+- **Schema tables (RQG system):** `<SchemaTable type="actor/character" />` renders the JSON Schemas
+  in `src/data/rqg-schemas`, a committed copy made by
+  `pnpm sync:schemas <tag-or-branch|path to the system repo>`. Docs edits never change it. Release
+  checklist: before merging the release docs branch, run `pnpm sync:schemas v<version>` with the tag
+  being released and commit the result; the tables say which version they came from. Sync only
+  release tags on a release branch (a branch name is fine for a preview, but replace it before
+  merging), so every snapshot in git history is one clean version. That keeps a future version
+  selector and diff view easy to add: they would compare the committed snapshots.
+- **Rule decisions:** `docs/rqg-system/running-a-game/rule-decisions.mdx` is a copy of the system's
+  `docs/rule-decisions.md`, made by `pnpm sync:rule-decisions <tag-or-branch|path>`. Decisions are
+  recorded there, in the same PR as the code, and never edited here. Run it with the release tag
+  together with `pnpm sync:schemas`.
 - **Spell list (wiki module):** `docs/wiki/wiki-module/_spell-list.mdx` is made from the texts the
   wiki module shows in the game by `pnpm sync:wiki-spells <path to the wiki module repo>`. The repo
   is private, so check out the release being documented there first. Change a text in the module,

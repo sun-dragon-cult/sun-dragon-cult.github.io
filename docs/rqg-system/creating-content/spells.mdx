@@ -1,0 +1,108 @@
+---
+sidebar_position: 50
+slug: spells
+title: Spells
+tags: []
+---
+
+Spirit Magic Spells and Rune Magic Spells are different items, but they cast and take effect the
+same way. This page explains what they have in common.
+
+## From cast to effect
+
+1. **Cast** the spell from the actor sheet. The cast card shows the roll and the magic points or
+   rune points it cost, and one row per target.
+2. Each target's protective spells meet it, and if the target can resist the spell, the **Resisted
+   By** field decides how.
+3. When the spell takes effect, the target's owner gets an **Apply** button on the card. What Apply
+   does depends on what the spell has been given, see below.
+
+[Casting Spells](/rqg-system/playing/casting-spells) goes through each step in detail: spell areas,
+wards, Countermagic and Shield, the kinds of resistance, Reflection and Apply.
+
+To see what a spell does by itself and what is left to the GM, click its name in the cast dialog or
+on the cast card.
+
+A spell that has been given nothing still works as a cast: the card is posted and the points are
+spent, but there is no Apply button and the GM and players handle the effect by hand. Spells you add
+yourself start out like this.
+
+## What a spell can be given
+
+There are two things that make Apply do something, and a spell can have both.
+
+**An effect template.** A spell links to an Active Effect in its **Spell Effect** field. Apply puts
+a copy of that effect on the target (or on the target's weapon), named after the spell and its
+level, like "Bladesharp (3)", and it shows on the token. Most spells in the wiki module work this
+way. This covers everything an Active Effect can do: change the sheet, or just remind everyone that
+the spell is active. The effect can also say what the spell can be cast on, and which spells can't
+share a target with it.
+
+**A behavior.** Some spells need more than an effect on the target, like Dispel Magic, which removes
+other spells, the elemental summons, which place a token, or Countermagic and Shield, which stop
+other spells. These are small scripts that a module registers for the spell, which the system runs
+instead of attaching an effect. The wiki module registers the behaviors for the spells it has.
+Behaviors are matched on the spell's rqid, so a copy of a spell, in a world or another module, gets
+the behavior as long as it keeps the rqid.
+
+The wiki module ships with both for the spells it covers. For any other spell, for example one from
+the Red Book of Magic, see
+[Making your own spell effects](/rqg-system/creating-content/custom-spell-effects).
+
+## Fields common to spells
+
+| Field                                    | What it does                                                                                              |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| **Duration**, **Range**                  | From the rulebook. A Temporal duration is also what Apply gives the effect.                               |
+| **Resisted By**                          | How a target can resist the spell, see [Casting Spells](/rqg-system/playing/casting-spells#5-resistance). |
+| **Target Kind**                          | What the spell works on. It decides which targets the cast dialog offers.                                 |
+| **Gets through Countermagic and Shield** | Check this for spells, like Dismiss Magic, that Countermagic and Shield don't stop.                       |
+| **Spell Effect**                         | The effect template to apply. Drop an Active Effect with an rqid here, or remove it with the trash can.   |
+
+## Recasting and incompatible spells
+
+A spell cast on a target that already has the same spell active has no effect: the Core Spirit Magic
+Q&A "Replacing an Existing Spell" (Core p.255) says a recast of a spell still in effect does
+nothing, so it can't refresh the duration. Variable spells don't add up either (RBM p.5): Protection
+1 cast after Protection 2 doesn't make Protection 3. Some spells can't be on the same target
+together: Bladesharp and Fireblade can't share a weapon, and neither can Protection and Shimmer on a
+person. The system checks this when Apply is clicked, by the spells' rqids. When a spell has no
+effect for one of these reasons, Apply says why and the card records it; only the target's owners
+see the reason.
+
+The world setting **Recast Spells Take Effect** chooses how a recast of the same spell is handled:
+
+- **Never**: while the spell is active, a new casting has no effect at any level. This is the Q&A
+  read literally.
+- **Only if stronger** (default): a casting at a higher level replaces the weaker one, so Protection
+  1 can be raised to Protection 3 without dispelling it first; an equal or weaker one has no effect.
+  This reads the Q&A as being about refreshing a spell.
+- **Always** (house rule): every new casting replaces the old one and any incompatible spell, which
+  also refreshes its duration.
+
+With **Never** and **Only if stronger**, an incompatible spell that is active keeps the new one from
+taking effect.
+
+## Removing spells
+
+Dispel Magic and Dismiss Magic ask which spells to remove. They suggest the spells that protect the
+target first, like Shield and Countermagic, and then the strongest that the points are enough for.
+
+Two checkboxes on a spell effect's sheet control this, so you can set them on effects you make
+yourself:
+
+- **Defensive Spell**: it is suggested first.
+- **Can't Be Dispelled**: it isn't offered at all, like Lock.
+
+## Updated spells in a module
+
+Spells already in your world get their effect link and other new fields from the modules you have
+installed. This happens when the system is updated, and also when the GM opens the world after a
+module with spells was installed or updated. Only empty fields are filled in, so what you have
+changed yourself is kept.
+
+## Related
+
+- [Rqid: Spell effects](/rqg-system/api/rqid#10-spell-effects) for how spells and effects are
+  linked.
+- [Rqid: Active Effects](/rqg-system/api/rqid#7-active-effects) for the keys an effect can change.
