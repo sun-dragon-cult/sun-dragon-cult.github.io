@@ -53,6 +53,282 @@ world.</li>
         <category label="wiki-2-2" term="wiki-2-2"/>
     </entry>
     <entry>
+        <title type="html"><![CDATA[Wiki 2.1.0]]></title>
+        <id>https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/wiki-v2.1.0</id>
+        <link href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/wiki-v2.1.0"/>
+        <updated>2026-10-03T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Required RQG System Version]]></summary>
+        <content type="html"><![CDATA[<p><img decoding="async" loading="lazy" src="https://img.shields.io/badge/Required%20RQG%20System%20Version-v6.0.0%2B-blue" alt="Required RQG System Version" class="img_bOYa">
+<img decoding="async" loading="lazy" src="https://img.shields.io/endpoint?url=https://foundryshields.com/version?url=https://github.com/sun-dragon-cult/fvtt-module-wiki-rqg/releases/download/v2.1.0/en-module.json" alt="Supported Foundry Versions" class="img_bOYa">
+<img decoding="async" loading="lazy" src="https://img.shields.io/github/downloads/sun-dragon-cult/fvtt-module-wiki-rqg/v2.1.0/wiki-en-rqg.zip" alt="Download Count" class="img_bOYa"></p>
+<p>This release adds the content for features of RQG system 6.2.0: spell effects, spells and skills
+that do their work when Apply is clicked on their chat card, and starting a new actor from a
+template. It also gives every spell its own icon, and corrects spells that differed from the <em>Red
+Book of Magic</em>.</p>
+<p>The module still works with system 6.0 and 6.1. There the new content is simply not used yet.</p>
+<div class="theme-admonition theme-admonition-info admonition_CFTF alert alert--info"><div class="admonitionHeading_qLw1"><span class="admonitionIcon_J20T"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>Spells already on your actors</div><div class="admonitionContent_m061"><p>With system 6.2.0, the spells already in your world get their effect link and icon from this module
+the next time the GM opens the world. You can update the module and the system in any order. Only
+empty fields are filled in, so your own changes are kept.</p></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_BsrU" id="spell-effects">Spell Effects<a href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/wiki-v2.1.0#spell-effects" class="hash-link" aria-label="Direct link to Spell Effects" title="Direct link to Spell Effects" translate="no">​</a></h2>
+<p>Two new compendiums, <strong>Spirit Magic Effects</strong> and <strong>Rune Magic Effects</strong>, hold an effect for every
+spirit and Rune spell that lasts for a while. With system 6.2.0, a cast spell puts its effect on the
+target, and it shows on the token until it runs out. Strength raises STR, Bladesharp improves the
+weapon, Protection adds armor and Light lights up the scene. Others only mark that the spell is
+active.</p>
+<p>Spells like Heal, Dispel Magic, Disruption, Summon Air Elemental, Countermagic and Warding also have
+rules of their own, which run when the spell is cast or while it lasts.</p>
+<p><strong>Every spell says what is automated and what is left to the GM</strong>, and the new
+<a class="" href="https://sun-dragon-cult.github.io/pr-preview/pr-34/wiki/wiki-module/spells">Spells</a> page lists them all.</p>
+<h2 class="anchor anchorTargetStickyNavbar_BsrU" id="first-aid">First Aid<a href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/wiki-v2.1.0#first-aid" class="hash-link" aria-label="Direct link to First Aid" title="Direct link to First Aid" translate="no">​</a></h2>
+<p>With system 6.2.0, First Aid heals: click Apply on the roll's chat card and choose which wound to
+treat.</p>
+<h2 class="anchor anchorTargetStickyNavbar_BsrU" id="corrected-spells-and-weapons">Corrected Spells and Weapons<a href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/wiki-v2.1.0#corrected-spells-and-weapons" class="hash-link" aria-label="Direct link to Corrected Spells and Weapons" title="Direct link to Corrected Spells and Weapons" translate="no">​</a></h2>
+<p>These now follow the <em>Red Book of Magic</em> and Chaosium's answers about it:</p>
+<ul>
+<li class=""><strong>Fear</strong> costs 1 Rune Point, <strong>Inviolable</strong> is stackable, and <strong>Leap</strong> and <strong>Second Sight</strong> can be
+cast on others. Worlds upgraded to system 6.2.0 get Fear and Inviolable corrected on their actors
+too. For Leap and Second Sight, drag the spell from the compendium again.</li>
+<li class=""><strong>Bladesharp</strong> and <strong>Bludgeon</strong> don't work on natural weapons. <strong>Sword Trance</strong> and <strong>True Sword</strong>
+also work with daggers.</li>
+<li class="">More spells are marked as incompatible: Berserker with Protection, Shimmer and Spirit Screen, and
+Shield with Shimmer and Spirit Screen.</li>
+<li class=""><strong>Throwing axes</strong> are thrown instead of thrust, a <strong>sting</strong> impales, a <strong>sickle</strong> can also thrust,
+and the harpy's dung has its own rqid.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_BsrU" id="bestiary">Bestiary<a href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/wiki-v2.1.0#bestiary" class="hash-link" aria-label="Direct link to Bestiary" title="Direct link to Bestiary" translate="no">​</a></h2>
+<p>Harpies have the Chaos rune at 60%, so Berserker's bonus against Chaos works on them.</p>
+<h2 class="anchor anchorTargetStickyNavbar_BsrU" id="spell-icons">Spell Icons<a href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/wiki-v2.1.0#spell-icons" class="hash-link" aria-label="Direct link to Spell Icons" title="Direct link to Spell Icons" translate="no">​</a></h2>
+<p>Every spell and spell effect now has its own icon, and related spells share a look. An effect with
+an orange background is automated, at least partly, and a brown one only marks the spell while it
+lasts. The icons come from <a href="https://game-icons.net/" target="_blank" rel="noopener noreferrer" class="">game-icons.net</a> (CC BY 3.0), Font Awesome Free
+and the RQG system's own Rune icons.</p>
+<h2 class="anchor anchorTargetStickyNavbar_BsrU" id="actor-templates">Actor Templates<a href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/wiki-v2.1.0#actor-templates" class="hash-link" aria-label="Direct link to Actor Templates" title="Direct link to Actor Templates" translate="no">​</a></h2>
+<p>The adventurer and bestiary actors are marked as templates, so system 6.2.0's <strong>Create Actor</strong>
+dialog lists them under <strong>Choose template...</strong>. Filter them by class, role and species, for example
+the human adventurer templates by class Human.</p>
+<h2 class="anchor anchorTargetStickyNavbar_BsrU" id="for-content-creators">For Content Creators<a href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/wiki-v2.1.0#for-content-creators" class="hash-link" aria-label="Direct link to For Content Creators" title="Direct link to For Content Creators" translate="no">​</a></h2>
+<ul>
+<li class="">Every Rune and spirit spell has its target kind, what resists it, its effect and the spells it is
+incompatible with set, in the system's <code>targetKind</code>, <code>resistedBy</code>, <code>effectRqidLink</code> and
+<code>incompatibleSpellRqidLinks</code> fields.</li>
+<li class="">The rules of the spells and of First Aid are behaviors: scripts in this module, registered with
+the system by the rqid of the spell or skill. A module of your own can replace them by registering
+behaviors for the same rqids with a higher priority.</li>
+</ul>]]></content>
+        <category label="wiki" term="wiki"/>
+        <category label="foundry-release" term="foundry-release"/>
+        <category label="wiki-2" term="wiki-2"/>
+        <category label="wiki-2-1" term="wiki-2-1"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[RQG 6.2.0]]></title>
+        <id>https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/rqg-v6.2.0</id>
+        <link href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/rqg-v6.2.0"/>
+        <updated>2026-10-01T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Supported Foundry Versions]]></summary>
+        <content type="html"><![CDATA[<p><img decoding="async" loading="lazy" src="https://img.shields.io/endpoint?url=https://foundryshields.com/version?url=https://github.com/sun-dragon-cult/fvtt-system-rqg/releases/download/v6.2.0/system.json" alt="Supported Foundry Versions" class="img_bOYa">
+<img decoding="async" loading="lazy" src="https://img.shields.io/github/downloads/sun-dragon-cult/fvtt-system-rqg/v6.2.0/rqg.zip" alt="Download Count" class="img_bOYa"></p>
+<p>The big news in this release is <strong>spell effects</strong>: cast a spell like Bladesharp, Protection or
+Strength, and a click on the chat card puts its effect on the right actor or weapon, with the right
+level and duration. Spells that can be resisted are rolled against their target, healing spells and
+First Aid heal, and spells that affect a place get an area on the scene. New actors can start from a
+template, and there is a documented API for macros and modules.</p>
+<div class="theme-admonition theme-admonition-info admonition_CFTF alert alert--info"><div class="admonitionHeading_qLw1"><span class="admonitionIcon_J20T"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>Before you update</div><div class="admonitionContent_m061"><p>Make a backup of the world. Update the wiki module to <a class="" href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/wiki-v2.1.0">2.1.0</a> as well,
+before or after the system: the spell effects come from there. Spells already on your actors get
+their new fields from it when the GM opens the world. Only empty fields are filled in, so your own
+changes are kept. See <a class="" href="https://sun-dragon-cult.github.io/pr-preview/pr-34/rqg-system/running-a-game/upgrading">Upgrading a World</a>.</p></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_BsrU" id="spells">Spells<a href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/rqg-v6.2.0#spells" class="hash-link" aria-label="Direct link to Spells" title="Direct link to Spells" translate="no">​</a></h2>
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/443" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->443</label></a>
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1079" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1079</label></a>
+<p><a class="" href="https://sun-dragon-cult.github.io/pr-preview/pr-34/rqg-system/playing/casting-spells">Casting Spells</a> follows a spell from the cast dialog until it
+ends. This is what's new:</p>
+<ul>
+<li class=""><strong>Apply:</strong> the spell card has a row for each target, saying whether the spell took effect. If it
+did, the target's owner clicks <strong>Apply</strong> to put the spell's effect on the target or its weapon.
+The effect is removed when the spell runs out.</li>
+<li class=""><strong>Resisting:</strong> a spell like Sleep or Befuddle sends the target's owner a card to <strong>Resist</strong> or
+<strong>Accept</strong>, and rolls POW against POW. The target's Countermagic, Shield or ward meets the spell
+first. A GM must be logged in for a cast to be settled.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1066" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1066</label></a>
+</li>
+<li class=""><strong>What is automated:</strong> click a spell's name in the cast dialog or on its card to see what the game
+does for you and what is left to the GM. <a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1439" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1439</label></a></li>
+<li class=""><strong>Recasting:</strong> a spell already on the target is replaced only by a stronger casting, unless you
+change the setting <strong>Recast Spells Take Effect</strong>. Spells that can't share a target, like
+Bladesharp and Fireblade, are refused. <a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1332" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1332</label></a></li>
+<li class=""><strong>Targets out of reach</strong> are marked in the cast dialog and on the card, as a warning only.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1329" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1329</label></a>
+</li>
+<li class=""><strong>Spell areas:</strong> Shake Earth, Warding, Sanctify and other spells that affect a place are placed on
+the scene by the caster. Set Foundry's <strong>Grid Diagonals</strong> to <strong>Exact</strong> to make the movement ruler
+measure as they do, see <a class="" href="https://sun-dragon-cult.github.io/pr-preview/pr-34/rqg-system/running-a-game/scenes">Setting Up Scenes</a>.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1168" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1168</label></a>
+</li>
+<li class=""><strong>Sight and light:</strong> Catseye sees in the dark, Dark Walk hides in it, Second Sight and Soul Sight
+show POW auras, Mist Cloud limits sight, and Light and Lantern light up the scene.</li>
+<li class=""><strong>Changed rolls:</strong> Berserker, Fanaticism and other spells change the rolls of whoever has them,
+and the roll dialogs show how. <a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1170" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1170</label></a></li>
+</ul>
+<p>What each spell does is listed on the wiki module's <a class="" href="https://sun-dragon-cult.github.io/pr-preview/pr-34/wiki/wiki-module/spells">Spells</a> page. To make
+effects for your own spells, see
+<a class="" href="https://sun-dragon-cult.github.io/pr-preview/pr-34/rqg-system/creating-content/custom-spell-effects">Making Your Own Spell Effects</a>.</p>
+<p>The upgrade also corrects two spells that earlier wiki modules had wrong: Fear costs 1 Rune Point,
+not 2, and Inviolable is stackable.</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_BsrU" id="spell-effects-and-conditions-on-the-token">Spell Effects and Conditions on the Token<a href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/rqg-v6.2.0#spell-effects-and-conditions-on-the-token" class="hash-link" aria-label="Direct link to Spell Effects and Conditions on the Token" title="Direct link to Spell Effects and Conditions on the Token" translate="no">​</a></h2>
+<p>The token HUD's status palette now shows the token's spell effects at the top, with the time left.
+The GM can open one with a click and remove it with a right-click. The token's owners can add one
+with the <strong>+</strong>, for example for a spell cast before the scene started. Hovering over the effect
+icons in the combat tracker shows the same details.</p>
+<p>The old spell markers, like Protection and Bladesharp, and the 1–6 counters are gone from the
+palette. It has new condition markers instead: Helpless, Concentrating, In Spirit Combat,
+Discorporate, Possessed, Invisible, Flying and Burning, and Restrained is now called Immobilized. A
+spell marker that is already on a token stays until it runs out or you delete it from the actor's
+Effects tab.</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_BsrU" id="resistance-rolls-for-anything">Resistance Rolls for Anything<a href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/rqg-v6.2.0#resistance-rolls-for-anything" class="hash-link" aria-label="Direct link to Resistance Rolls for Anything" title="Direct link to Resistance Rolls for Anything" translate="no">​</a></h2>
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/757" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->757</label></a>
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/758" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->758</label></a>
+<p>The GM can send a resistance roll to a player, for example STR against a trap, from the character
+sheet's Combat tab, the combat tracker, the Actors sidebar or the token HUD. The token HUD button
+can be turned off in the settings.</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_BsrU" id="healing">Healing<a href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/rqg-v6.2.0#healing" class="hash-link" aria-label="Direct link to Healing" title="Direct link to Healing" translate="no">​</a></h2>
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1171" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1171</label></a>
+<p>Heal, Heal Wound, Heal Body and First Aid now heal the target when you click Apply on their card,
+and let you choose which wounds. The heal button on the sheet opens one dialog for all the
+character's wounds. A severed limb is only reattached if you tick <strong>Reattach</strong>, and no longer just
+because 6 points were healed. See <a class="" href="https://sun-dragon-cult.github.io/pr-preview/pr-34/rqg-system/playing/combat-and-healing">Combat and Healing</a>.</p>
+<!-- -->
+<h2 class="anchor anchorTargetStickyNavbar_BsrU" id="combat-damage-corrected">Combat Damage Corrected<a href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/rqg-v6.2.0#combat-damage-corrected" class="hash-link" aria-label="Direct link to Combat Damage Corrected" title="Direct link to Combat Damage Corrected" translate="no">​</a></h2>
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1409" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1409</label></a>
+<ul>
+<li class=""><strong>Criticals</strong> that slash or impale maximize the weapon's damage but now roll the damage bonus
+(Core p.206).</li>
+<li class=""><strong>Crushing</strong> with a thrown weapon or a sling adds half the maximum damage bonus, and weapons that
+don't use a damage bonus no longer get one.</li>
+<li class=""><strong>Parrying a missile</strong> no longer damages the bow, crossbow or sling that fired it (Core p.199).</li>
+<li class=""><strong>Multimissile, Firearrow and Sureshot</strong> follow the rules for damage and defense, and spells on a
+thrown weapon count also when the last one is thrown.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1392" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1392</label></a>
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1393" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1393</label></a>
+</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_BsrU" id="actors-and-sheets">Actors and Sheets<a href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/rqg-v6.2.0#actors-and-sheets" class="hash-link" aria-label="Direct link to Actors and Sheets" title="Direct link to Actors and Sheets" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Templates:</strong> the Create Actor dialog can start from a template, like "Human (Base)" or a
+creature. See <a class="" href="https://sun-dragon-cult.github.io/pr-preview/pr-34/rqg-system/getting-started/creating-actor">Creating an Adventurer</a>.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/636" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->636</label></a>
+</li>
+<li class=""><strong>Rune Magic tab:</strong> a new layout for each cult, with gifts, geases and holy days shown in full.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1416" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1416</label></a>
+</li>
+<li class=""><strong>Recovery:</strong> in edit mode, the GM can pause a character's recovery of hit points and magic
+points.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1361" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1361</label></a>
+</li>
+<li class=""><strong>Magic points:</strong> in edit mode, the GM can set a maximum that differs from POW. Points above the
+maximum, for example from Absorption, are kept.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1346" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1346</label></a>
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1347" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1347</label></a>
+</li>
+<li class=""><strong>Allied and bound spirits</strong> now need <strong>Link Actor Data</strong> turned on in the prototype tokens of
+both the spirit and the character using it. Before, every unlinked copy of a priest drew magic
+points from the same spirit. Without it, the spirit is greyed out on the Combat tab.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1065" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1065</label></a>
+</li>
+<li class=""><strong>Read-only sheets:</strong> a sheet you can look at but don't own can no longer be edited.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1365" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1365</label></a>
+</li>
+<li class=""><strong>Hotbar:</strong> a weapon or spell opens its attack or cast dialog. Dodge, compendiums, journal pages
+and scenes can be dragged there too. <a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/402" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->402</label></a></li>
+<li class=""><strong>Broken links</strong> on sheets now have a warning sign and a red dashed border.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/769" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->769</label></a>
+</li>
+<li class=""><strong>Other languages:</strong> passions, rune types, armor types, combat maneuvers and link names show in
+the language of the world, also for items from a module in another language.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1166" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1166</label></a>
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1167" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1167</label></a>
+</li>
+</ul>
+<div class="theme-admonition theme-admonition-warning admonition_CFTF alert alert--warning"><div class="admonitionHeading_qLw1"><span class="admonitionIcon_J20T"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>The old sheets will be removed in 6.3.0</div><div class="admonitionContent_m061"><p>The sheets without <strong>V2</strong> in their name can still be picked, but will be gone in RQG 6.3.0. Actors
+and items using one then open in the V2 sheet, so there's nothing you need to do.</p></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_BsrU" id="active-effects-on-items">Active Effects on Items<a href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/rqg-v6.2.0#active-effects-on-items" class="hash-link" aria-label="Direct link to Active Effects on Items" title="Direct link to Active Effects on Items" translate="no">​</a></h2>
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/920" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->920</label></a>
+<p>An Active Effect on an actor can now change its items with all of Foundry's change types, for
+example one skill, every hit location or the weapon it's on. The key starts with <code>@</code>, like
+<code>@i.skill.dodge:system.baseChance</code>. See <a class="" href="https://sun-dragon-cult.github.io/pr-preview/pr-34/rqg-system/api/rqid">Rqid</a> for the keys.</p>
+<p>The upgrade rewrites keys in the old form, <code>i.skill.dodge:system.baseChance</code> on the <strong>Custom</strong>
+change type. One it can't reach, like in a module's compendium, does nothing until it's updated, and
+the GM gets a warning.</p>
+<h2 class="anchor anchorTargetStickyNavbar_BsrU" id="rule-decisions">Rule Decisions<a href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/rqg-v6.2.0#rule-decisions" class="hash-link" aria-label="Direct link to Rule Decisions" title="Direct link to Rule Decisions" translate="no">​</a></h2>
+<p>Where the books are silent or contradict each other, the system has to pick a reading. Those choices
+are now listed in <a class="" href="https://sun-dragon-cult.github.io/pr-preview/pr-34/rqg-system/running-a-game/rule-decisions">Rule Decisions</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_BsrU" id="for-macro-and-module-makers">For Macro and Module Makers<a href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/rqg-v6.2.0#for-macro-and-module-makers" class="hash-link" aria-label="Direct link to For Macro and Module Makers" title="Direct link to For Macro and Module Makers" translate="no">​</a></h2>
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1129" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1129</label></a>
+<p>Macros and modules can now roll, attack, cast, damage and heal through a documented API. See the
+<a class="" href="https://sun-dragon-cult.github.io/pr-preview/pr-34/rqg-system/api">API overview</a> and the <a class="" href="https://sun-dragon-cult.github.io/pr-preview/pr-34/rqg-system/api/macro-examples">macro examples</a>. There are
+also <a class="" href="https://sun-dragon-cult.github.io/pr-preview/pr-34/rqg-system/api/hooks">hooks</a> to change and react to rolls, and
+<a class="" href="https://sun-dragon-cult.github.io/pr-preview/pr-34/rqg-system/api/behaviors">behaviors</a> to give a spell or skill rules of its own.</p>
+<p><strong>These changes can break macros and modules:</strong></p>
+<ul>
+<li class=""><code>actor.applyDamage</code>, <code>item.applyWound</code> and <code>item.healWound</code> are gone. Use
+<code>actor.damage({ amount, location, armorPoints })</code> and
+<code>actor.heal({ location, points, wound, restoreSevered })</code>.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1171" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1171</label></a>
+</li>
+<li class="">A rune's <code>system.runeType</code> is now the type itself, like <code>"power"</code>, instead of <code>{ type, name }</code>.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1166" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1166</label></a>
+</li>
+<li class=""><code>system.passion</code>, an armor's <code>system.armorType</code> and <code>system.material</code>, and the <code>name</code> of a combat
+maneuver hold a key like <code>"HeavyLeather"</code>, or the typed text if it isn't in the list. To show a
+key, localize it with <code>RQG.Item.Passion.PassionEnum.</code>, <code>RQG.Item.Armor.ArmorType.</code>,
+<code>RQG.Item.Armor.ArmorMaterial.</code> or <code>RQG.Item.Weapon.combatManeuver.</code> in front.</li>
+<li class="">Rqid links no longer have a <code>name</code>. Use <code>game.system.api.rqid.nameFromRqid(link.rqid)</code>.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1167" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1167</label></a>
+</li>
+</ul>
+<p><strong>These methods still work until RQG 6.4.0</strong>, but log a warning in the browser console. Hotbar
+macros made by dragging a skill there use one of them; drag the skill there again to update it.</p>
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1132" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1132</label></a>
+<table><thead><tr><th>Old method</th><th>Replacement</th></tr></thead><tbody><tr><td><code>item.abilityRoll</code>, <code>item.abilityRollImmediate</code></td><td><code>item.roll</code></td></tr><tr><td><code>actor.characteristicRoll</code>, <code>actor.characteristicRollImmediate</code></td><td><code>actor.rollCharacteristic</code></td></tr><tr><td><code>actor.reputationRoll</code>, <code>actor.reputationRollImmediate</code></td><td><code>actor.rollReputation</code></td></tr><tr><td><code>item.spiritMagicRoll</code>, <code>item.spiritMagicRollImmediate</code></td><td><code>item.cast</code></td></tr><tr><td><code>item.runeMagicRoll</code>, <code>item.runeMagicRollImmediate</code></td><td><code>item.cast</code></td></tr></tbody></table>
+<p><strong>For content modules:</strong></p>
+<ul>
+<li class="">Spells have new fields for their effect, what they can be cast on and how they are resisted. See
+<a class="" href="https://sun-dragon-cult.github.io/pr-preview/pr-34/rqg-system/creating-content/spells">Spells</a>. Leave POW empty, not 0, on a creature without POW.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1068" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1068</label></a>
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1080" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1080</label></a>
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1086" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1086</label></a>
+</li>
+<li class="">Passions, rune types, armor types and materials, and combat maneuvers can be stored as keys, so
+the same content shows in the language of each world. Text still works.</li>
+<li class="">Translation modules can reorder how item names are put together, with pattern keys like
+<code>RQG.Item.Armor.NamePattern</code>.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_BsrU" id="other-fixes">Other Fixes<a href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/rqg-v6.2.0#other-fixes" class="hash-link" aria-label="Direct link to Other Fixes" title="Direct link to Other Fixes" translate="no">​</a></h2>
+<ul>
+<li class="">Any owner of an actor can reorder its spirit and Rune magic spells, not just the GM.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1048" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1048</label></a>
+</li>
+<li class="">Spell matrix spells are sorted in with the actor's own spirit magic.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1047" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1047</label></a>
+</li>
+<li class="">The attack dialog updates when you change target while it's open.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1072" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1072</label></a>
+</li>
+<li class="">The GM's "is creature" checkbox is back on the character sheet.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1061" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1061</label></a>
+</li>
+<li class="">The rqid batch editor no longer fills the screen with notifications.<!-- -->
+<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/1052" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->1052</label></a>
+</li>
+<li class="">Errors and warnings carry a code like <code>RQG-W-0012</code>, which makes them easier to report.</li>
+</ul>]]></content>
+        <category label="rqg" term="rqg"/>
+        <category label="rqg-6" term="rqg-6"/>
+        <category label="rqg-6-2" term="rqg-6-2"/>
+    </entry>
+    <entry>
         <title type="html"><![CDATA[RQG 6.1.1]]></title>
         <id>https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/rqg-v6.1.1</id>
         <link href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/rqg-v6.1.1"/>
@@ -1446,77 +1722,5 @@ game).</p>
         <category label="foundry-release" term="foundry-release"/>
         <category label="wiki-1" term="wiki-1"/>
         <category label="wiki-1-3" term="wiki-1-3"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[RQG 3.4.8]]></title>
-        <id>https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/rqg-v3.4.8</id>
-        <link href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/rqg-v3.4.8"/>
-        <updated>2024-08-07T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Supported Foundry Versions]]></summary>
-        <content type="html"><![CDATA[<p><img decoding="async" loading="lazy" src="https://img.shields.io/endpoint?url=https://foundryshields.com/version?url=https://github.com/sun-dragon-cult/fvtt-system-rqg/releases/download/v3.4.8/system.json" alt="Supported Foundry Versions" class="img_bOYa">
-<img decoding="async" loading="lazy" src="https://img.shields.io/github/downloads/sun-dragon-cult/fvtt-system-rqg/v3.4.8/rqg.zip" alt="Download Count" class="img_bOYa"></p>
-<p>If your world has a lot of compendiums, you might have got warnings about runes that can't be found,
-and that compendiums are not yet indexed while starting. This release should fix that. It also
-contains size adjustments of runes icons.</p>
-<p>In addition it updated the way the build tools are set up to make it possible to remove the game
-system warning about
-<code>The "RuneQuest Glorantha" system's manifest contained the following unknown keys: "type", "release-please-start"</code>
-The other warnings will be removed in the next major RQG release when Foundry 11 support will be
-dropped. In addition dependencies are updated, and the package manager is changed from the
-deprecated version of yarn to pnpm (this won't affect the game).</p>
-<h2 class="anchor anchorTargetStickyNavbar_BsrU" id="bug-fixes--improvements">Bug Fixes &amp; Improvements<a href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/rqg-v3.4.8#bug-fixes--improvements" class="hash-link" aria-label="Direct link to Bug Fixes &amp; Improvements" title="Direct link to Bug Fixes &amp; Improvements" translate="no">​</a></h2>
-<ul>
-<li class="">Warnings about compendiums not indexed etc<!-- -->
-<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/729" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->729</label></a>
-</li>
-<li class="">Some runes appear to be too small<!-- -->
-<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/727" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->727</label></a>
-</li>
-</ul>]]></content>
-        <category label="rqg" term="rqg"/>
-        <category label="foundry-release" term="foundry-release"/>
-        <category label="rqg-3" term="rqg-3"/>
-        <category label="rqg-3-4" term="rqg-3-4"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[RQG 3.4.7]]></title>
-        <id>https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/rqg-v3.4.7</id>
-        <link href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/rqg-v3.4.7"/>
-        <updated>2024-07-21T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Supported Foundry Versions]]></summary>
-        <content type="html"><![CDATA[<p><img decoding="async" loading="lazy" src="https://img.shields.io/endpoint?url=https://foundryshields.com/version?url=https://github.com/sun-dragon-cult/fvtt-system-rqg/releases/download/v3.4.7/system.json" alt="Supported Foundry Versions" class="img_bOYa">
-<img decoding="async" loading="lazy" src="https://img.shields.io/github/downloads/sun-dragon-cult/fvtt-system-rqg/v3.4.7/rqg.zip" alt="Download Count" class="img_bOYa"></p>
-<p>This released contains a bunch of bugfixes that should remove some annoyances. When entering
-modifications for rolls in the chat, it no longer loses focus after every key press. The calculation
-of the chance to improve skills is no longer incorrectly affected by how much you carry. And other
-fixes, see the linked github issues for details.</p>
-<p>It also adds a log to the dev tools console to indicate how long caching of runes &amp; hit locations
-take. It look like this, and the first line will always take a lot longer than the second, since the
-second line will "benefit" from the caching done by the first. You can use this information as an
-indication if things are running slowly.</p>
-<div class="language-text codeBlockContainer_XL1E theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_PBa5"><pre tabindex="0" class="prism-code language-text codeBlock_rmXr thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_xXzJ"><div class="token-line" style="color:#393A34"><span class="token plain">RQG | Caching Runes took: 106.442138671875 ms</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">RQG | Caching Hit Locations took: 0.569091796875 ms</span><br></div></code></pre></div></div>
-<h2 class="anchor anchorTargetStickyNavbar_BsrU" id="bug-fixes--improvements">Bug Fixes &amp; Improvements<a href="https://sun-dragon-cult.github.io/pr-preview/pr-34/release-notes/rqg-v3.4.7#bug-fixes--improvements" class="hash-link" aria-label="Direct link to Bug Fixes &amp; Improvements" title="Direct link to Bug Fixes &amp; Improvements" translate="no">​</a></h2>
-<ul>
-<li class="">Can only add one digit at a time to Modifiers box<!-- -->
-<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/716" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->716</label></a>
-<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/712" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->712</label></a>
-</li>
-<li class="">Selecting Ammo on Combat Section of Character Sheet Initiates a Dice Roll Card<!-- -->
-<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/701" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->701</label></a>
-</li>
-<li class="">XP gain rolls are modified by ENC penalties when they should not be<!-- -->
-<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/704" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->704</label></a>
-</li>
-<li class="">Implement the context menu equipped entries<!-- -->
-<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/723" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->723</label></a>
-</li>
-<li class="">Untranslated strings if concat value is null<!-- -->
-<a title="Related Github Issue" class="theme-doc-version-badge badge badge--secondary" href="https://github.com/sun-dragon-cult/fvtt-system-rqg/issues/725" target="_blank"><label><img src="https://sun-dragon-cult.github.io/img/github-mark.svg" width="13.5px">&nbsp;#<!-- -->725</label></a>
-</li>
-</ul>]]></content>
-        <category label="rqg" term="rqg"/>
-        <category label="foundry-release" term="foundry-release"/>
-        <category label="rqg-3" term="rqg-3"/>
-        <category label="rqg-3-4" term="rqg-3-4"/>
     </entry>
 </feed>
