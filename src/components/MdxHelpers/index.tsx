@@ -1,8 +1,17 @@
 import styles from "./styles.module.css";
+import useBaseUrl from "@docusaurus/useBaseUrl";
 import type { JSX, ReactNode } from "react";
 
-export const LightInvertSvg = ({ src, width }: { src: string; width: string }): JSX.Element => (
-  <img className={styles.lightInvert} src={src} width={width} />
+export const LightInvertSvg = ({
+  src,
+  width,
+  alt,
+}: {
+  src: string;
+  width: string;
+  alt?: string;
+}): JSX.Element => (
+  <img className={styles.lightInvert} src={useBaseUrl(src)} width={width} alt={alt} />
 );
 
 export const CenterIt = ({ children }: { children: ReactNode }): JSX.Element => (
