@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunksun_dragon_cult)?globalThis.webpackChunksun_dragon_cult:globalThis.webpackChunksun_dragon_cult=[]).push([[1179],{4228(u,a,r){r.r(a),r.d(a,{default:()=>i});r(2503);var n=r(8266),l=r(2010),s=r(159);function i(){return(0,s.jsx)(n.rd,{to:(0,l.Ay)("/wiki/wiki-module")})}}}]);
