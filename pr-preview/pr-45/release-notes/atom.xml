@@ -338,7 +338,7 @@ unidentified crystal doesn't announce itself as a battery.</p>
 Spirit bond as a possible Magic Point source. Which of those show up as sources at all, and in what
 order, is managed from a new Magic Point Source Order popout on the character sheet, with
 drag-and-drop reordering - the red numbers show that order. That popout also has a
-<img class="lightInvert_V1ax" src="https://sun-dragon-cult.github.io/img/magic-point-feed.svg" width="14"> button to move Magic Points from the
+<img class="lightInvert_V1ax" src="https://sun-dragon-cult.github.io/pr-preview/pr-45/img/magic-point-feed.svg" width="14"> button to move Magic Points from the
 character (self) into the crystal, moving as many as it can without knocking the character
 unconscious.</p>
 <p><img decoding="async" loading="lazy" src="https://sun-dragon-cult.github.io/pr-preview/pr-45/assets/images/mp-source-popout-pow-crystal-7af2b305864bde88ff45b1fad1d85d99.png" width="992" height="412" class="img_bOYa"></p>
@@ -1307,7 +1307,7 @@ the settings sidebar for easy reference.</p>
 <p>A small new feature in this version is that you can now get a premade Rqid link string that you can
 paste into your journals if you want a link to a "type" of document. This is not a new feature, but
 before you had to type the link manually. Now you get a premade string that you can use from the
-Rqid editor that you can open via the <img class="lightInvert_V1ax" src="https://sun-dragon-cult.github.io/img/rqid.svg" width="18"> icon in the
+Rqid editor that you can open via the <img class="lightInvert_V1ax" src="https://sun-dragon-cult.github.io/pr-preview/pr-45/img/rqid.svg" width="18"> icon in the
 document titlebar. The styling of the dialog was also slightly improved.</p>
 <p><img decoding="async" loading="lazy" src="https://sun-dragon-cult.github.io/pr-preview/pr-45/assets/images/rqid-editor-journal-link-0d4d188b83d92333d9a36fa22982d66f.png" width="587" height="395" class="img_bOYa"></p>
 <p>After pasting that string into the journal it will look like this. You can tell if the link is a
