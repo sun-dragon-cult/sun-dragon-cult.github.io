@@ -47,8 +47,8 @@ let body = await read();
 body = cut(body, /^# Rule decisions\n+/);
 // Instructions for the system's developers
 body = cut(body, /^\*\*Adding a decision:\*\*[\s\S]*?\n\n/m);
-// Readers can't open the wiki module's private repo
-body = body.replace(/, \[wiki #\d+\]\([^)]*\)/g, "");
+// The links to the PRs are for developers; readers only need the version
+body = body.replace(/, \[(wiki )?#\d+\]\([^)]*\)/g, "");
 
 fs.writeFileSync(
   OUT,
