@@ -52,9 +52,9 @@ fail).
   via `src/theme/MDXComponents.ts` (swizzled `@theme-original/MDXComponents`). They're available in
   any `.mdx` file **without an import statement**:
   `<GithubIssue issue="123" repo="fvtt-system-rqg" />`, `<LightInvertSvg>` (show a button's icon
-  from `static/img` instead of describing it in words), `<CenterIt>`, `<ThemeInvert>`. Add new
-  shared MDX components in that same folder and re-export them from `MDXComponents.ts` to make them
-  global.
+  from `static/img` instead of describing it in words; never at the start of a line, where it breaks
+  the paragraph in two), `<CenterIt>`, `<ThemeInvert>`. Add new shared MDX components in that same
+  folder and re-export them from `MDXComponents.ts` to make them global.
 
 ## Writing for the audience
 
