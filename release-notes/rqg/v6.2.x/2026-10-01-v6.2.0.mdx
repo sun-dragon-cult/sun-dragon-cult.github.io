@@ -1,0 +1,238 @@
+---
+slug: rqg-v6.2.0
+title: RQG 6.2.0
+tags:
+  - rqg
+  - rqg-6
+  - rqg-6-2
+---
+
+![Supported Foundry Versions](https://img.shields.io/endpoint?url=https://foundryshields.com/version?url=https://github.com/sun-dragon-cult/fvtt-system-rqg/releases/download/v6.2.0/system.json)
+![Download Count](https://img.shields.io/github/downloads/sun-dragon-cult/fvtt-system-rqg/v6.2.0/rqg.zip)
+
+The big news in this release is **spell effects**: cast a spell like Bladesharp, Protection or
+Strength, and a click on the chat card puts its effect on the right actor or weapon, with the right
+level and duration. Spells that can be resisted are rolled against their target, healing spells and
+First Aid heal, and spells that affect a place get an area on the scene. New actors can start from a
+template, and there is a documented API for macros and modules.
+
+:::info Before you update
+
+Make a backup of the world. Update the wiki module to [2.1.0](/release-notes/wiki-v2.1.0) as well,
+before or after the system: the spell effects come from there. Spells already on your actors get
+their new fields from it when the GM opens the world. Only empty fields are filled in, so your own
+changes are kept. See [Upgrading a World](/rqg-system/running-a-game/upgrading).
+
+:::
+
+## Spells
+
+<GithubIssue issue="443" repo="fvtt-system-rqg" />
+<GithubIssue issue="1079" repo="fvtt-system-rqg" />
+
+[Casting Spells](/rqg-system/playing/casting-spells) follows a spell from the cast dialog until it
+ends. This is what's new:
+
+- **Apply:** the spell card has a row for each target, saying whether the spell took effect. If it
+  did, the target's owner clicks **Apply** to put the spell's effect on the target or its weapon.
+  The effect is removed when the spell runs out.
+- **Resisting:** a spell like Sleep or Befuddle sends the target's owner a card to **Resist** or
+  **Accept**, and rolls POW against POW. The target's Countermagic, Shield or ward meets the spell
+  first. A GM must be logged in for a cast to be settled.
+  <GithubIssue issue="1066" repo="fvtt-system-rqg" />
+- **What is automated:** click a spell's name in the cast dialog or on its card to see what the game
+  does for you and what is left to the GM. <GithubIssue issue="1439" repo="fvtt-system-rqg" />
+- **Recasting:** a spell already on the target is replaced only by a stronger casting, unless you
+  change the setting **Recast Spells Take Effect**. Spells that can't share a target, like
+  Bladesharp and Fireblade, are refused. <GithubIssue issue="1332" repo="fvtt-system-rqg" />
+- **Targets out of reach** are marked in the cast dialog and on the card, as a warning only.
+  <GithubIssue issue="1329" repo="fvtt-system-rqg" />
+- **Spell areas:** Shake Earth, Warding, Sanctify and other spells that affect a place are placed on
+  the scene by the caster. Set Foundry's **Grid Diagonals** to **Exact** to make the movement ruler
+  measure as they do, see [Setting Up Scenes](/rqg-system/running-a-game/scenes).
+  <GithubIssue issue="1168" repo="fvtt-system-rqg" />
+- **Sight and light:** Catseye sees in the dark, Dark Walk hides in it, Second Sight and Soul Sight
+  show POW auras, Mist Cloud limits sight, and Light and Lantern light up the scene.
+- **Changed rolls:** Berserker, Fanaticism and other spells change the rolls of whoever has them,
+  and the roll dialogs show how. <GithubIssue issue="1170" repo="fvtt-system-rqg" />
+
+What each spell does is listed on the wiki module's [Spells](/wiki/wiki-module/spells) page. To make
+effects for your own spells, see
+[Making Your Own Spell Effects](/rqg-system/creating-content/custom-spell-effects).
+
+The upgrade also corrects two spells that earlier wiki modules had wrong: Fear costs 1 Rune Point,
+not 2, and Inviolable is stackable.
+
+{/* TODO screenshot: a spell card with its name clicked open and an Apply button */}
+
+## Spell Effects and Conditions on the Token
+
+The token HUD's status palette now shows the token's spell effects at the top, with the time left.
+The token's owners can open and remove them there, and add one with the **+**, for example for a
+spell cast before the scene started. Hovering over the effect icons in the combat tracker shows the
+same details. See [Tokens and Effects](/rqg-system/playing/tokens-and-effects).
+
+The old spell markers, like Protection and Bladesharp, and the 1–6 counters are gone from the
+palette. It has new condition markers instead: Helpless, Concentrating, In Spirit Combat,
+Discorporate, Possessed, Invisible, Flying and Burning, and Restrained is now called Immobilized. A
+spell marker that is already on a token stays until it runs out or you delete it from the actor's
+Effects tab.
+
+{/* TODO screenshot: the token HUD with the spell effect section and the + picker */}
+
+## Resistance Rolls for Anything
+
+<GithubIssue issue="757" repo="fvtt-system-rqg" />
+<GithubIssue issue="758" repo="fvtt-system-rqg" />
+
+The GM can send a resistance roll to a player, for example STR against a trap, from the character
+sheet's Combat tab, the combat tracker, the Actors sidebar or the token HUD. The token HUD button
+can be turned off in the settings.
+
+{/* TODO screenshot: a resistance card with Resist and Accept */}
+
+## Healing
+
+<GithubIssue issue="1171" repo="fvtt-system-rqg" />
+
+Heal, Heal Wound, Heal Body and First Aid now heal the target when you click Apply on their card,
+and let you choose which wounds. The heal button on the sheet opens one dialog for all the
+character's wounds. A severed limb is only reattached if you tick **Reattach**, and no longer just
+because 6 points were healed. See [Combat and Healing](/rqg-system/playing/combat-and-healing).
+
+{/* TODO screenshot: the Heal Wound dialog with dots */}
+
+## Combat Damage Corrected
+
+<GithubIssue issue="1409" repo="fvtt-system-rqg" />
+
+- **Criticals** that slash or impale maximize the weapon's damage but now roll the damage bonus
+  (Core p.206).
+- **Crushing** with a thrown weapon or a sling adds half the maximum damage bonus, and weapons that
+  don't use a damage bonus no longer get one.
+- **Parrying a missile** no longer damages the bow, crossbow or sling that fired it (Core p.199).
+- **Multimissile, Firearrow and Sureshot** follow the rules for damage and defense, and spells on a
+  thrown weapon count also when the last one is thrown.
+  <GithubIssue issue="1392" repo="fvtt-system-rqg" />
+  <GithubIssue issue="1393" repo="fvtt-system-rqg" />
+
+## Actors and Sheets
+
+- **Templates:** the Create Actor dialog can start from a template, like "Human (Base)" or a
+  creature. See [Creating an Adventurer](/rqg-system/getting-started/creating-actor).
+  <GithubIssue issue="636" repo="fvtt-system-rqg" />
+- **Rune Magic tab:** a new layout for each cult, with gifts, geases and holy days shown in full.
+  <GithubIssue issue="1416" repo="fvtt-system-rqg" />
+- **Recovery:** in edit mode, the GM can pause a character's recovery of hit points and magic
+  points.
+  <GithubIssue issue="1361" repo="fvtt-system-rqg" />
+- **Magic points:** in edit mode, the GM can set a maximum that differs from POW. Points above the
+  maximum, for example from Absorption, are kept.
+  <GithubIssue issue="1346" repo="fvtt-system-rqg" />
+  <GithubIssue issue="1347" repo="fvtt-system-rqg" />
+- **Allied and bound spirits** now need **Link Actor Data** turned on in the prototype tokens of
+  both the spirit and the character using it. Before, every unlinked copy of a priest drew magic
+  points from the same spirit. Without it, the spirit is greyed out on the Combat tab. See
+  [Magic Points and Spirits](/rqg-system/playing/magic-points-and-spirits).
+  <GithubIssue issue="1065" repo="fvtt-system-rqg" />
+- **Read-only sheets:** a sheet you can look at but don't own can no longer be edited.
+  <GithubIssue issue="1365" repo="fvtt-system-rqg" />
+- **Hotbar:** a weapon or spell opens its attack or cast dialog. Dodge, compendiums, journal pages
+  and scenes can be dragged there too. <GithubIssue issue="402" repo="fvtt-system-rqg" />
+- **Broken links** on sheets now have a warning sign and a red dashed border.
+  <GithubIssue issue="769" repo="fvtt-system-rqg" />
+- **Other languages:** passions, rune types, armor types, combat maneuvers and link names show in
+  the language of the world, also for items from a module in another language.
+  <GithubIssue issue="1166" repo="fvtt-system-rqg" />
+  <GithubIssue issue="1167" repo="fvtt-system-rqg" />
+
+:::warning The old sheets will be removed in 6.3.0
+
+The sheets without **V2** in their name can still be picked, but will be gone in RQG 6.3.0. Actors
+and items using one then open in the V2 sheet, so there's nothing you need to do.
+
+:::
+
+## Active Effects on Items
+
+<GithubIssue issue="920" repo="fvtt-system-rqg" />
+
+An Active Effect on an actor can now change its items with all of Foundry's change types, for
+example one skill, every hit location or the weapon it's on. The key starts with `@`, like
+`@i.skill.dodge:system.baseChance`. See [Rqid](/rqg-system/api/rqid) for the keys.
+
+The upgrade rewrites keys in the old form, `i.skill.dodge:system.baseChance` on the **Custom**
+change type. One it can't reach, like in a module's compendium, does nothing until it's updated, and
+the GM gets a warning.
+
+## Rule Decisions
+
+Where the books are silent or contradict each other, the system has to pick a reading. Those choices
+are now listed in [Rule Decisions](/rqg-system/running-a-game/rule-decisions).
+
+## For Macro and Module Makers
+
+<GithubIssue issue="1129" repo="fvtt-system-rqg" />
+
+Macros and modules can now roll, attack, cast, damage and heal through a documented API. See the
+[API overview](/rqg-system/api) and the [macro examples](/rqg-system/api/macro-examples). There are
+also [hooks](/rqg-system/api/hooks) to change and react to rolls, and
+[behaviors](/rqg-system/api/behaviors) to give a spell or skill rules of its own.
+
+**These changes can break macros and modules:**
+
+- `actor.applyDamage`, `item.applyWound` and `item.healWound` are gone. Use
+  `actor.damage({ amount, location, armorPoints })` and
+  `actor.heal({ location, points, wound, restoreSevered })`.
+  <GithubIssue issue="1171" repo="fvtt-system-rqg" />
+- A rune's `system.runeType` is now the type itself, like `"power"`, instead of `{ type, name }`.
+  <GithubIssue issue="1166" repo="fvtt-system-rqg" />
+- `system.passion`, an armor's `system.armorType` and `system.material`, and the `name` of a combat
+  maneuver hold a key like `"HeavyLeather"`, or the typed text if it isn't in the list. To show a
+  key, localize it with `RQG.Item.Passion.PassionEnum.`, `RQG.Item.Armor.ArmorType.`,
+  `RQG.Item.Armor.ArmorMaterial.` or `RQG.Item.Weapon.combatManeuver.` in front.
+- Rqid links no longer have a `name`. Use `game.system.api.rqid.nameFromRqid(link.rqid)`.
+  <GithubIssue issue="1167" repo="fvtt-system-rqg" />
+
+**These methods still work until RQG 6.4.0**, but log a warning in the browser console. Hotbar
+macros made by dragging a skill there use one of them; drag the skill there again to update it.
+
+<GithubIssue issue="1132" repo="fvtt-system-rqg" />
+
+| Old method                                                      | Replacement                |
+| --------------------------------------------------------------- | -------------------------- |
+| `item.abilityRoll`, `item.abilityRollImmediate`                 | `item.roll`                |
+| `actor.characteristicRoll`, `actor.characteristicRollImmediate` | `actor.rollCharacteristic` |
+| `actor.reputationRoll`, `actor.reputationRollImmediate`         | `actor.rollReputation`     |
+| `item.spiritMagicRoll`, `item.spiritMagicRollImmediate`         | `item.cast`                |
+| `item.runeMagicRoll`, `item.runeMagicRollImmediate`             | `item.cast`                |
+
+**For content modules:**
+
+- Spells have new fields for their effect, what they can be cast on and how they are resisted. See
+  [Spells](/rqg-system/creating-content/spells). Leave POW empty, not 0, on a creature without POW.
+  <GithubIssue issue="1068" repo="fvtt-system-rqg" />
+  <GithubIssue issue="1080" repo="fvtt-system-rqg" />
+  <GithubIssue issue="1086" repo="fvtt-system-rqg" />
+- Passions, rune types, armor types and materials, and combat maneuvers can be stored as keys, so
+  the same content shows in the language of each world. Text still works.
+- Translation modules can reorder how item names are put together, with pattern keys like
+  `RQG.Item.Armor.NamePattern`.
+
+## Other Fixes
+
+- Any owner of an actor can reorder its spirit and Rune magic spells, not just the GM.
+  <GithubIssue issue="1048" repo="fvtt-system-rqg" />
+- Spell matrix spells are sorted in with the actor's own spirit magic.
+  <GithubIssue issue="1047" repo="fvtt-system-rqg" />
+- Research can lower a skill or Rune by 1%, when the 1D6−2 is a 1 (Core p.417).
+  <GithubIssue issue="1450" repo="fvtt-system-rqg" />
+- Improving a characteristic stops at its species maximum (Core p.418).
+  <GithubIssue issue="1449" repo="fvtt-system-rqg" />
+- The attack dialog updates when you change target while it's open.
+  <GithubIssue issue="1072" repo="fvtt-system-rqg" />
+- The GM's "is creature" checkbox is back on the character sheet.
+  <GithubIssue issue="1061" repo="fvtt-system-rqg" />
+- The rqid batch editor no longer fills the screen with notifications.
+  <GithubIssue issue="1052" repo="fvtt-system-rqg" />
+- Errors and warnings carry a code like `RQG-W-0012`, which makes them easier to report.

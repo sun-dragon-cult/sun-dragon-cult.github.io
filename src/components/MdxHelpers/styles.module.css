@@ -1,4 +1,5 @@
 .lightInvert {
+  vertical-align: -0.125em;
 }
 
 [data-theme="light"] .lightInvert {

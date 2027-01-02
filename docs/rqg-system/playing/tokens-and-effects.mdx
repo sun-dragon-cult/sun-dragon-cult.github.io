@@ -1,0 +1,82 @@
+---
+sidebar_position: 20
+slug: tokens-and-effects
+title: Tokens and Effects
+tags: []
+---
+
+A token shows what is going on with its character: spells that are active, and conditions like prone
+or unconscious. You find both in the token HUD. Right-click a token you own, then click the **Assign
+Status Effects** button. Active spells are at the top, conditions below.
+
+## Spells on a token
+
+Hover over a spell's icon to see its name, the weapon or other item it's on, the time it has left,
+and what the GM has to handle by hand.
+
+The token's owners and the GM can:
+
+- **Add a spell** with the <LightInvertSvg src="/img/plus.svg" width="16" alt="plus" />, see below.
+- **Open a spell's effect** by clicking its icon, for example to change how long it lasts.
+- **Remove a spell** by right-clicking its icon. This ends it, like Dispel Magic would: a summoned
+  creature or a spell area goes away with it.
+
+In a fight, hover over the effect icons in the combat tracker to see the same details for the
+characters you own.
+
+A spell is removed from the token when its time is up, see
+[Casting Spells](/rqg-system/playing/casting-spells).
+
+### Adding a spell without casting it
+
+Use the <LightInvertSvg src="/img/plus.svg" width="16" alt="plus" /> for a spell that was cast
+before the scene started, or by someone who isn't there. Pick the spell from the list and set its
+level, if it has one to choose. Nobody rolls and no points are spent.
+
+Otherwise it works like a spell cast by someone else, so the target's Countermagic and Shield can
+stop it. Tick **Cast by** the target when they cast it on themselves, and their own protective
+spells let it through.
+
+The list has the spells in your compendiums that do something when applied. The
+[wiki module](/wiki/wiki-module) comes with many of them.
+
+## Conditions
+
+Click a condition to turn it on or off. Most of them are only reminders for the table: marking
+someone prone or blind doesn't change their chances in any roll, so add the modifier yourself.
+
+These do more:
+
+| Condition                    | What the system or Foundry does                                                                                                                                       |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Shock, Unconscious, **Dead** | Set and cleared by the system as the character's hit points, magic points and hit locations change. See [Combat and Healing](/rqg-system/playing/combat-and-healing). |
+| **Blind**                    | The token no longer sees anything on the scene.                                                                                                                       |
+| **Invisible**                | Other tokens can't see this one, unless they can see invisible things.                                                                                                |
+| **Flying**                   | Tokens that sense through the ground don't notice this one.                                                                                                           |
+| **Discorporate**             | The character's POW doesn't show to Second Sight and Soul Sight, as they are in the Spirit World.                                                                     |
+
+Blind, Invisible and Flying only matter on scenes where tokens have vision.
+
+## Effects on equipment
+
+An enchanted sword or a magic ring can carry an effect of its own, which changes its owner's values.
+Add it with the <LightInvertSvg src="/img/plus.svg" width="16" alt="plus" /> under **Active
+Effects** on the item's sheet.
+
+Tick **Match Equipped Suspension** on the effect if it should only work while the item is equipped.
+The GM can make that the default for new effects with the setting **Default: Match Effect Suspension
+to Equipped**.
+
+[Rqid: Active Effects](/rqg-system/api/rqid) lists what an effect can change.
+
+## When a value looks wrong
+
+The GM can turn on the setting **Show Actor Active Effects Tab**. The character sheet then has an
+**Effects** tab, which only the GM sees. It lists every effect on the character and their items,
+with what each one changes, how long it lasts and whether it's suspended. You can open and delete
+effects there too.
+
+## Movement
+
+When you drag a token in combat, its ruler shows in color how far it can move. See
+[Setting Up Scenes](/rqg-system/running-a-game/scenes) for the colors and the grid settings.

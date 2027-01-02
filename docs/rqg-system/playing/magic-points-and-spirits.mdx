@@ -1,0 +1,110 @@
+---
+sidebar_position: 45
+slug: magic-points-and-spirits
+title: Magic Points and Spirits
+tags: []
+---
+
+A character can cast with more than their own magic points and spells. Crystals hold extra magic
+points, and allied spirits, bound spirits and spell matrices add both spells and points.
+
+## Magic points
+
+The header of the character sheet shows the current and maximum magic points. The maximum follows
+POW. In edit mode the GM can set another one, for a creature without POW or one with more magic
+points than its POW.
+
+A character at 0 magic points falls unconscious, until they have at least 1 again.
+
+### Recovery
+
+Magic points come back as game time passes, as many per day as the character's POW (Core p.54).
+Hover over the icon next to **Magic Points** to see how long one point takes.
+
+Foundry has no clock to turn forward by itself. Use a calendar module for that, see
+[3rd Party Modules](/rqg-system/running-a-game/modules).
+
+The GM can stop recovery:
+
+- For one character, with **Pause recovery** in the sheet's edit mode. This pauses natural healing
+  too.
+- For everyone, with the setting **Automatic Magic Point Recovery**.
+
+## Where the points come from
+
+The cast dialog has a **Magic Point Source** list when the character has more than one source.
+**Auto** takes points from the sources in the character's own order, and goes on to the next when
+one is empty. Pick a single source to take all the points from that one.
+
+Click the total next to the character's magic points to see and change the order. In **Magic Point
+Source Order**, drag the sources to where you want them. Until you do, crystals and bound spirits
+are used first, then the character's own points, and an allied spirit's last.
+
+## Crystals and other storage
+
+Any gear, weapon or armor can store magic points. The GM sets it up on the item's sheet:
+
+- **Stored Magic Points:** the points in it now, and the most it can hold.
+- **Magic Points Identified?** Until this is ticked, the players don't see that the item holds magic
+  points, and can't use them.
+
+The item must also be equipped.
+
+To fill it, click <LightInvertSvg src="/img/arrow-right-to-bracket.svg" width="16" alt="arrow" /> in
+**Magic Point Source Order**. It moves as many points as fit from the character, and always leaves
+the character 1.
+
+## Allied spirits
+
+The spirit is a character of its own, in the Actors tab. To link them, open the priest's sheet in
+edit mode and drag the spirit to **Allied Spirit** on the Combat tab. The link works both ways, so
+you only make it on the priest.
+
+The two can then use each other's:
+
+- **Magic points.**
+- **Spirit magic**, under its own heading on the Spirit Magic tab.
+- **Rune spells and Rune points**, for the cults they both belong to. Both must have the same cult,
+  from the same compendium or with the same rqid. If they don't match, the cast dialog says so.
+
+The one who casts uses their own chance to succeed.
+
+## Bound spirits
+
+Drag the spirit to **Bound Spirits** on the sheet of the item it's bound into. An item can hold
+several. While the item is equipped, its owner can use the spirit's spirit magic and magic points.
+
+A spirit that is drained to 0 magic points is released from the item. If a cast would do that, the
+system asks first, and you can keep the spirit bound by leaving it 1 point.
+
+The Combat tab shows how many bound spirits the character has, and warns if they are more than a
+third of their CHA. What happens then is for the GM.
+
+## Before you can use a spirit
+
+- **The player must own the spirit too.** Give them **Owner** permission on the spirit's actor, or
+  it won't show up as a source.
+- **The character's token must be linked to its actor.** Turn on **Link Actor Data** in the
+  character's prototype token, and in an allied spirit's if it has a token of its own. Otherwise
+  every copy of the token would use the same spirit. A spirit that can't be used for this reason is
+  greyed out on the Combat tab.
+- **A spirit has one role.** It can't be both the allied spirit and bound in an item of the same
+  character.
+
+## Spell matrices
+
+Drag a spirit magic spell to **Matrix Spells** on the sheet of any gear, weapon or armor. For a
+spell of variable strength, set its points there too. An item can hold several spells.
+
+Whoever has the item equipped can cast the spell, with their own chance to succeed and their own
+magic points. It doesn't count toward the spirit magic their CHA allows.
+
+The matrix only holds a link to the spell, so the spell must still be in the world or in an active
+module.
+
+## What is left to you
+
+- **Meditating** to recover magic points faster. Add the points by hand.
+- **Powered crystals** and what they do to spells. Only storing magic points is automated.
+- **Spirit combat.** The GM rules on spells that need it on the cast card, see
+  [Casting Spells](/rqg-system/playing/casting-spells).
